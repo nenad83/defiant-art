@@ -10,54 +10,53 @@ interface WorkflowPageProps {
   item: PortfolioItem;
 }
 
-const WORKFLOW_STAGES = [
-  {
-    step: 'STAGE 01',
-    title: 'High-Poly Sculpting & Concept',
-    description: 'Detailed anatomical sculpting, hard-surface beveling, and primary shape language established in ZBrush.',
-  },
-  {
-    step: 'STAGE 02',
-    title: 'Low-Poly Topology & UV Mapping',
-    description: 'Optimized game-ready subdivision wireframe mesh engineered for real-time engine performance and clean deformation.',
-  },
-  {
-    step: 'STAGE 03',
-    title: 'PBR Texturing & Engine Shading',
-    description: 'Multi-layered PBR materials with realistic surface roughness, metallic weathering, and emissive decal accents.',
-  },
-];
-
 export default function WorkflowPage({ item }: WorkflowPageProps) {
-  const [lightboxImg, setLightboxImg] = useState<{ isOpen: boolean; src: string; caption: string }>({
-    isOpen: false,
-    src: '',
-    caption: '',
-  });
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [isTextExpanded, setIsTextExpanded] = useState(false);
 
-  const openLightbox = useCallback((src: string, caption: string) => {
-    setLightboxImg({ isOpen: true, src, caption });
+  const images = item.workflowImages;
+  const isLightboxOpen = lightboxIndex !== null;
+
+  const toggleTextExpand = useCallback(() => {
+    setIsTextExpanded((prev) => !prev);
+  }, []);
+
+  const openLightbox = useCallback((idx: number) => {
+    setLightboxIndex(idx);
   }, []);
 
   const closeLightbox = useCallback(() => {
-    setLightboxImg({ isOpen: false, src: '', caption: '' });
+    setLightboxIndex(null);
   }, []);
+
+  const prevLightboxImg = useCallback(() => {
+    setLightboxIndex((prev) => (prev !== null ? (prev - 1 + images.length) % images.length : null));
+  }, [images.length]);
+
+  const nextLightboxImg = useCallback(() => {
+    setLightboxIndex((prev) => (prev !== null ? (prev + 1) % images.length : null));
+  }, [images.length]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (!isLightboxOpen) return;
       if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevLightboxImg();
+      if (e.key === 'ArrowRight') nextLightboxImg();
     };
-    if (lightboxImg.isOpen) {
+
+    if (isLightboxOpen) {
       document.addEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'hidden';
     }
+
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [lightboxImg.isOpen, closeLightbox]);
+  }, [isLightboxOpen, closeLightbox, prevLightboxImg, nextLightboxImg]);
 
-  // Find index for next/previous navigation
+  // Find index for prev/next portfolio item navigation
   const currentIndex = PORTFOLIO_ITEMS.findIndex((p) => p.id === item.id);
   const prevItem = PORTFOLIO_ITEMS[(currentIndex - 1 + PORTFOLIO_ITEMS.length) % PORTFOLIO_ITEMS.length];
   const nextItem = PORTFOLIO_ITEMS[(currentIndex + 1) % PORTFOLIO_ITEMS.length];
@@ -78,75 +77,142 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
           </Link>
         </div>
 
-        {/* Hero Banner for Asset */}
-        <section className={styles.hero}>
-          <div className={styles.heroGlow} />
-          <div className={styles.heroContent}>
-            <div className={styles.badge}>Production Workflow</div>
-            <h1 className={styles.title}>{item.title}</h1>
-            <div className={styles.category}>{item.category}</div>
-            <p className={styles.description}>{item.description}</p>
+        {/* Desktop Split Layout / Mobile Stacked Layout */}
+        <div className={styles.portfolioLayout}>
+          {/* LEFT COLUMN: Asset Images Gallery */}
+          <div className={styles.leftColumn}>
+            <div className={styles.galleryHeader}>
+              <h2 className={styles.galleryTitle}>Asset Renders & Breakdown</h2>
+              <p className={styles.gallerySubtitle}>
+                {images.length} high-resolution views. Click any render to inspect in detail.
+              </p>
+            </div>
 
-            {/* Technical Specs */}
-            <div className={styles.specGrid}>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>Poly Count</span>
-                <span className={styles.specValue}>{item.polyCount}</span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>Texture Resolution</span>
-                <span className={styles.specValue}>{item.textureRes}</span>
-              </div>
-              <div className={styles.specItem}>
-                <span className={styles.specLabel}>Software Stack</span>
-                <span className={styles.specValue}>{item.software}</span>
-              </div>
+            <div className={styles.imagesGrid}>
+              {images.map((imgSrc, idx) => (
+                <div
+                  key={idx}
+                  className={styles.workflowCard}
+                  onClick={() => openLightbox(idx)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openLightbox(idx);
+                    }
+                  }}
+                >
+                  <div className={styles.imageContainer}>
+                    <img src={imgSrc} alt={`${item.title} render ${String(idx + 1).padStart(2, '0')}`} />
+                    <div className={styles.zoomHint}>
+                      <span className={styles.zoomBadge}>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
+                          <circle cx="11" cy="11" r="8"></circle>
+                          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                          <line x1="11" y1="8" x2="11" y2="14"></line>
+                          <line x1="8" y1="11" x2="14" y2="11"></line>
+                        </svg>
+                        Inspect Render {String(idx + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-        </section>
 
-        {/* 3 Workflow Images Section */}
-        <section className={styles.workflowSection}>
-          <div className={styles.sectionHeader}>
-            <h2 className={styles.sectionTitle}>Asset Creation Breakdown</h2>
-            <p className={styles.sectionSubtitle}>
-              Explore the multi-stage production pipeline for {item.title}. Click any image stage for high-resolution inspection.
-            </p>
-          </div>
+          {/* RIGHT COLUMN: Project Details & Text Content */}
+          <div className={`${styles.rightColumn} ${isTextExpanded ? styles.expandedTextPanel : styles.collapsedTextPanel}`}>
+            <div className={styles.stickyPanel}>
+              {/* SECTION 1: HEADER */}
+              <div className={styles.headerSection}>
+                <div className={styles.badge}>Production Asset</div>
+                <h1 className={styles.title}>{item.title}</h1>
+                <div className={styles.category}>{item.category}</div>
+              </div>
 
-          <div className={styles.workflowStack}>
-            {item.workflowImages.map((imgSrc, idx) => (
-              <div
-                key={idx}
-                className={styles.workflowCard}
-                onClick={() => openLightbox(imgSrc, `${item.title} — Image 0${idx + 1}`)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openLightbox(imgSrc, `${item.title} — Image 0${idx + 1}`);
-                  }
-                }}
-              >
-                <div className={styles.imageContainer}>
-                  <img src={imgSrc} alt={`${item.title} Image 0${idx + 1}`} />
-                  <div className={styles.zoomHint}>
-                    <span className={styles.zoomBadge}>
-                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                        <line x1="11" y1="8" x2="11" y2="14"></line>
-                        <line x1="8" y1="11" x2="14" y2="11"></line>
-                      </svg>
-                      Inspect Image
-                    </span>
+              {/* SECTION 2: PROJECT OVERVIEW */}
+              <div className={styles.infoBlock}>
+                <h3 className={styles.blockTitle}>Project Overview</h3>
+                <p className={styles.blockText}>{item.projectOverview}</p>
+              </div>
+
+              {/* SECTION 3: PRODUCTION */}
+              <div className={styles.infoBlock}>
+                <h3 className={styles.blockTitle}>Production</h3>
+                <p className={styles.blockText}>{item.production}</p>
+              </div>
+
+              {/* SECTION 4: TECHNICAL SPECIFICATIONS */}
+              <div className={styles.infoBlock}>
+                <h3 className={styles.blockTitle}>Technical Specifications</h3>
+
+                {/* Sub-specifications: Modeling, Texturing, Rendering, Optimization */}
+                <div className={styles.subSpecsGrid}>
+                  <div className={styles.subSpecCard}>
+                    <div className={styles.subSpecHeader}>
+                      <h4 className={styles.subSpecTitle}>Modeling</h4>
+                    </div>
+                    <p className={styles.subSpecText}>{item.technicalSpecs.modeling}</p>
+                  </div>
+
+                  <div className={styles.subSpecCard}>
+                    <div className={styles.subSpecHeader}>
+                      <h4 className={styles.subSpecTitle}>Texturing</h4>
+                    </div>
+                    <p className={styles.subSpecText}>{item.technicalSpecs.texturing}</p>
+                  </div>
+
+                  <div className={styles.subSpecCard}>
+                    <div className={styles.subSpecHeader}>
+                      <h4 className={styles.subSpecTitle}>Rendering</h4>
+                    </div>
+                    <p className={styles.subSpecText}>{item.technicalSpecs.rendering}</p>
+                  </div>
+
+                  <div className={styles.subSpecCard}>
+                    <div className={styles.subSpecHeader}>
+                      <h4 className={styles.subSpecTitle}>Optimization</h4>
+                    </div>
+                    <p className={styles.subSpecText}>{item.technicalSpecs.optimization}</p>
                   </div>
                 </div>
               </div>
-            ))}
+
+              {/* SECTION 5: RESULT */}
+              <div className={styles.infoBlock}>
+                <h3 className={styles.blockTitle}>Result</h3>
+                <p className={styles.blockText}>{item.result}</p>
+              </div>
+            </div>
+
+            {/* Mobile Expand/Collapse Control with Fade Overlay */}
+            <div className={styles.mobileExpandContainer}>
+              <button
+                className={styles.seeMoreBtn}
+                onClick={toggleTextExpand}
+                aria-label={isTextExpanded ? "Show Less Details" : "Show More Details"}
+              >
+                {isTextExpanded ? (
+                  <>
+                    See Less
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <polyline points="18 15 12 9 6 15"></polyline>
+                    </svg>
+                  </>
+                ) : (
+                  <>
+                    See More
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
-        </section>
+        </div>
 
         {/* Bottom Navigation */}
         <div className={styles.bottomNav}>
@@ -162,21 +228,52 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
         </div>
       </main>
 
-      {/* Lightbox Modal */}
+      {/* Interactive Lightbox Modal */}
       <div
-        className={`${styles.lightboxOverlay} ${lightboxImg.isOpen ? styles.activeOverlay : ''}`}
+        className={`${styles.lightboxOverlay} ${isLightboxOpen ? styles.activeOverlay : ''}`}
         onClick={closeLightbox}
       >
         <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
           <button className={styles.lightboxClose} onClick={closeLightbox} aria-label="Close Lightbox">
             ✕
           </button>
-          {lightboxImg.src && (
-            <img src={lightboxImg.src} alt={lightboxImg.caption} className={styles.lightboxImg} />
+
+          {images.length > 1 && (
+            <>
+              <button
+                className={`${styles.lightboxNav} ${styles.lightboxNavPrev}`}
+                onClick={prevLightboxImg}
+                aria-label="Previous Image"
+              >
+                ❮
+              </button>
+              <button
+                className={`${styles.lightboxNav} ${styles.lightboxNavNext}`}
+                onClick={nextLightboxImg}
+                aria-label="Next Image"
+              >
+                ❯
+              </button>
+            </>
           )}
-          <div className={styles.lightboxCaption}>{lightboxImg.caption}</div>
+
+          {isLightboxOpen && (
+            <img
+              src={images[lightboxIndex]}
+              alt={`${item.title} render ${lightboxIndex + 1}`}
+              className={styles.lightboxImg}
+            />
+          )}
+
+          {isLightboxOpen && (
+            <div className={styles.lightboxCaption}>
+              {item.title} — {String(lightboxIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
 }
+
+

@@ -7,7 +7,7 @@
 }
 
 .inner {
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -40,133 +40,43 @@
   height: 18px;
 }
 
-/* Hero Section */
-.hero {
-  position: relative;
-  margin-bottom: 5rem;
-  padding: 3rem;
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(11, 17, 32, 0.95) 100%);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  overflow: hidden;
-}
-
-.heroGlow {
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.heroContent {
-  position: relative;
-  z-index: 2;
-  max-width: 850px;
-}
-
-.badge {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 20px;
-  background: rgba(6, 182, 212, 0.1);
-  border: 1px solid rgba(6, 182, 212, 0.3);
-  color: var(--color-primary);
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 1.25rem;
-}
-
-.title {
-  font-size: 3.5rem;
-  font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
-  background: linear-gradient(135deg, #ffffff 0%, var(--color-primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 1rem;
-}
-
-.category {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 1.5rem;
-}
-
-.description {
-  font-size: 1.2rem;
-  line-height: 1.8;
-  color: var(--color-text-muted);
-  margin-bottom: 2.5rem;
-  font-weight: 300;
-}
-
-/* Asset Technical Specs Grid */
-.specGrid {
+/* ─── Main Desktop Split Layout / Mobile Stacked Layout ─── */
+.portfolioLayout {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3.5rem;
+  align-items: start;
+  margin-bottom: 5rem;
 }
 
-.specItem {
+/* ─── Left Column: Asset Images ─── */
+.leftColumn {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 2rem;
 }
 
-.specLabel {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--color-text-muted);
+.galleryHeader {
+  margin-bottom: 0.5rem;
 }
 
-.specValue {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* Workflow Section */
-.workflowSection {
-  margin-bottom: 6rem;
-}
-
-.sectionHeader {
-  margin-bottom: 3rem;
-}
-
-.sectionTitle {
-  font-size: 2.2rem;
+.galleryTitle {
+  font-size: 1.8rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 1px;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.4rem;
 }
 
-.sectionSubtitle {
-  font-size: 1.1rem;
+.gallerySubtitle {
+  font-size: 0.95rem;
   color: var(--color-text-muted);
-  font-weight: 300;
 }
 
-/* Vertical Image Workflow Stack */
-.workflowStack {
+.imagesGrid {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
 .workflowCard {
@@ -237,33 +147,179 @@
   letter-spacing: 1px;
 }
 
-.cardBody {
-  padding: 1.5rem;
+/* ─── Right Column: Text & Specs Panel ─── */
+.rightColumn {
+  position: relative;
+}
+
+.stickyPanel {
+  position: sticky;
+  top: 110px;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 2rem;
+  padding: 2.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(11, 17, 32, 0.98) 100%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(6, 182, 212, 0.4) transparent;
 }
 
-.stepBadge {
-  font-size: 0.75rem;
-  font-weight: 800;
+.stickyPanel::-webkit-scrollbar {
+  width: 6px;
+}
+.stickyPanel::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.4);
+  border-radius: 4px;
+}
+
+/* Section 1: Header */
+.headerSection {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  background: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
   color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 0%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-bottom: 0.5rem;
 }
 
-.cardTitle {
-  font-size: 1.2rem;
+.category {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Info Section Block */
+.infoBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.blockTitle {
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.blockNumber {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.blockText {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+/* Metric Cards inside Specs */
+.specMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.metricCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.metricLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+}
+
+.metricValue {
+  font-size: 0.85rem;
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 0.5rem;
 }
 
-.cardDesc {
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
+/* Sub-Specifications Grid (Modeling, Texturing, Rendering, Optimization) */
+.subSpecsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.subSpecCard {
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.subSpecHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.subSpecIcon {
+  font-size: 1.1rem;
+}
+
+.subSpecTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  letter-spacing: 0.5px;
+}
+
+.subSpecText {
+  font-size: 0.85rem;
   line-height: 1.6;
+  color: var(--color-text-muted);
   font-weight: 300;
 }
 
@@ -324,7 +380,7 @@
 
 .lightboxContent {
   position: relative;
-  max-width: 1000px;
+  max-width: 1100px;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -365,6 +421,39 @@
   transform: rotate(90deg);
 }
 
+.lightboxNav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1010;
+  transition: all 0.3s ease;
+}
+
+.lightboxNav:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #000000;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+}
+
+.lightboxNavPrev {
+  left: -60px;
+}
+
+.lightboxNavNext {
+  right: -60px;
+}
+
 .lightboxCaption {
   margin-top: 1.25rem;
   color: var(--color-text-muted);
@@ -374,20 +463,113 @@
   letter-spacing: 1px;
 }
 
-/* Responsive Breakpoints */
-@media (max-width: 992px) {
-  .workflowGrid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+/* Mobile expand container hidden by default on desktop */
+.mobileExpandContainer {
+  display: none;
+}
+
+/* ─── Responsive Breakpoints for Mobile ─── */
+@media (max-width: 1023px) {
+  .portfolioLayout {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
   }
-  .specGrid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+
+  /* TEXT COMES ABOVE IMAGES ON MOBILE */
+  .rightColumn {
+    order: 1;
+    position: relative;
+    transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  /* IMAGES COME BELOW TEXT ON MOBILE */
+  .leftColumn {
+    order: 2;
+  }
+
+  .collapsedTextPanel {
+    max-height: 260px;
+    overflow: hidden;
+  }
+
+  .expandedTextPanel {
+    max-height: 3500px;
+    overflow: visible;
+  }
+
+  .stickyPanel {
+    position: relative;
+    top: 0;
+    max-height: none;
+    overflow-y: visible;
+    padding: 1.75rem;
+  }
+
+  .mobileExpandContainer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: relative;
+    z-index: 10;
+  }
+
+  .collapsedTextPanel .mobileExpandContainer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 140px;
+    padding-bottom: 0.75rem;
+    background: linear-gradient(to bottom, rgba(11, 17, 32, 0) 0%, rgba(11, 17, 32, 0.85) 45%, #0b1120 95%);
+    pointer-events: none;
+  }
+
+  .collapsedTextPanel .seeMoreBtn {
+    pointer-events: auto;
+  }
+
+  .expandedTextPanel .mobileExpandContainer {
+    margin-top: 1.5rem;
+  }
+
+  .seeMoreBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 50px;
+    background: var(--color-primary);
+    color: #000000;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .seeMoreBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(6, 182, 212, 0.6);
+  }
+
+  .subSpecsGrid {
+    grid-template-columns: 1fr;
+  }
+
   .title {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
   }
-  .hero {
-    padding: 2rem;
+
+  .lightboxNavPrev {
+    left: 10px;
+  }
+
+  .lightboxNavNext {
+    right: 10px;
   }
 }
+
