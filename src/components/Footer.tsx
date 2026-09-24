@@ -81,10 +81,10 @@ export default function Footer() {
         {/* Logo + Brand */}
         <div className={styles.brand}>
           <Image
-            src="/logo.webp"
+            src="/Logo.svg"
             alt="Defiant Art Logo"
-            width={52}
-            height={52}
+            width={120}
+            height={40}
             className={styles.logo}
           />
           <span className={styles.brandName}>Defiant Art</span>

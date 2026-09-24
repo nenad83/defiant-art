@@ -40,10 +40,10 @@ export default function Header() {
         <div className={styles.center}>
           <Link href="/" aria-label="Home" onClick={closeMenu}>
             <Image 
-              src="/logo.webp" 
+              src="/Logo.svg" 
               alt="Defiant Art Logo" 
-              width={60} 
-              height={60} 
+              width={120} 
+              height={36} 
               className={styles.logo}
               priority
             />
@@ -70,4 +70,5 @@ export default function Header() {
     </header>
   );
 }
+
 

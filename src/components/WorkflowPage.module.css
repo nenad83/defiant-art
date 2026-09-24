@@ -2,7 +2,7 @@
   min-height: 100vh;
   background-color: var(--color-bg);
   color: var(--color-text);
-  padding-top: 100px; /* Space for fixed header */
+  padding-top: 110px; /* Space for fixed header */
   padding-bottom: 6rem;
 }
 
