@@ -1,0 +1,102 @@
+.tickerSection {
+  padding: 4rem 0;
+  background-color: var(--color-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  opacity: 0.8;
+}
+
+/* Marquee viewport container */
+.marqueeContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 1.5rem 0;
+  display: flex;
+}
+
+/* Linear gradient fade masks on left and right edges */
+.marqueeContainer::before,
+.marqueeContainer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 15%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.marqueeContainer::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-bg) 0%, transparent 100%);
+}
+
+.marqueeContainer::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-bg) 0%, transparent 100%);
+}
+
+/* Scrolling track containing the logo track duplicate */
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+  gap: 4rem;
+  padding-right: 4rem;
+}
+
+/* Pause scroll animation when user hovers */
+.marqueeContainer:hover .track {
+  animation-play-state: paused;
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  width: 180px;
+  opacity: 0.4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  color: #fff;
+}
+
+.logoItem:hover {
+  opacity: 0.95;
+  transform: scale(1.05);
+}
+
+.logoImg {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Forces logos to be white */
+}
+
+/* Infinite loop scrolling animation keyframes */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

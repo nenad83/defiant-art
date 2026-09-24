@@ -1,0 +1,499 @@
+/* =============================================
+   ABOUT PAGE — full-page "About Us" view
+   Design tokens inherited from globals.css
+   ============================================= */
+
+/* ----------  Hero / Banner  ---------- */
+.page {
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.heroBanner {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://picsum.photos/1920/900?random=10');
+  background-size: cover;
+  background-position: center 30%;
+  z-index: 1;
+}
+
+.heroBg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 17, 32, 0.35) 0%,
+    rgba(11, 17, 32, 0.85) 70%,
+    var(--color-bg) 100%
+  );
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+}
+
+.heroTitle {
+  font-size: 5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  background: linear-gradient(135deg, #fff 0%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  z-index: 2;
+}
+
+.heroWatermark {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  font-size: 10rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.025);
+  text-transform: uppercase;
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* ----------  About Description  ---------- */
+.aboutSection {
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.sectionBadge {
+  position: absolute;
+  top: -2rem;
+  left: -1rem;
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  text-transform: uppercase;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.aboutText {
+  font-size: 1.35rem;
+  line-height: 1.9;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  max-width: 900px;
+}
+
+/* Check-list items */
+.checkList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2rem;
+  margin-top: 3rem;
+  max-width: 900px;
+}
+
+.checkItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.05rem;
+  color: var(--color-text);
+  font-weight: 400;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkIcon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ----------  Divider  ---------- */
+.divider {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+}
+
+/* ----------  Get In Touch  ---------- */
+.touchSection {
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.touchInner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.touchTitle {
+  font-size: 2.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.touchText {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 2.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: 50px;
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  text-decoration: none;
+}
+
+.ctaBtn:hover {
+  background: var(--color-primary);
+  color: #000;
+  box-shadow: 0 0 25px rgba(6, 182, 212, 0.45);
+}
+
+.ctaIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  transition: transform 0.3s ease;
+}
+
+.ctaBtn:hover .ctaIcon {
+  transform: translateX(5px);
+}
+
+/* ----------  Our Studio  ---------- */
+.studioSection {
+  padding: 6rem 2rem 8rem;
+  position: relative;
+}
+
+.studioGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.studioImgWrap {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  aspect-ratio: 4/3;
+}
+
+.studioImgWrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.studioImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.studioImgWrap:hover .studioImg {
+  transform: scale(1.04);
+}
+
+.studioInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.studioLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--color-primary);
+}
+
+.studioTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.studioText {
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--color-text-muted);
+  font-weight: 300;
+}
+
+/* ----------  Mission Section  ---------- */
+.missionSection {
+  padding: 6rem 2rem 8rem;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    rgba(6, 182, 212, 0.03) 50%,
+    var(--color-bg) 100%
+  );
+}
+
+.missionContent {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.missionTitle {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.missionText {
+  font-size: 1.25rem;
+  line-height: 1.85;
+  color: var(--color-text-muted);
+  font-weight: 300;
+  text-align: center;
+}
+
+/* ======  Process Steps  ====== */
+.processGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.processCard {
+  padding: 2rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.processCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.processCard:hover::before {
+  transform: translateX(100%);
+}
+
+.processCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.2);
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.processNumber {
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(6,182,212,0.15) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.processIcon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 1rem;
+  color: var(--color-primary);
+  opacity: 0.7;
+}
+
+.processTitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ----------  Footer  ---------- */
+.footer {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.footerName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.footerTagline {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+.socialRow {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.socialLink {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: all 0.3s ease;
+}
+
+.socialLink:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+}
+
+.socialLink svg {
+  width: 18px;
+  height: 18px;
+}
+
+.copyright {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+/* ----------  Responsive  ---------- */
+@media (max-width: 992px) {
+  .studioGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .processGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    height: 45vh;
+    min-height: 320px;
+  }
+  .heroTitle {
+    font-size: 3rem;
+  }
+  .heroWatermark {
+    font-size: 5rem;
+  }
+  .sectionTitle,
+  .studioTitle,
+  .missionTitle {
+    font-size: 2rem;
+  }
+  .touchTitle {
+    font-size: 2rem;
+  }
+  .checkList {
+    grid-template-columns: 1fr;
+  }
+  .processGrid {
+    grid-template-columns: 1fr;
+  }
+  .aboutSection,
+  .touchSection,
+  .studioSection,
+  .missionSection {
+    padding: 4rem 1.5rem;
+  }
+}

@@ -1,0 +1,250 @@
+.capabilities {
+  padding: 8rem 2rem;
+  background-color: var(--color-bg);
+  position: relative;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  position: relative;
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 2;
+}
+
+.badge {
+  position: absolute;
+  top: -2rem;
+  left: -1rem;
+  font-size: 6rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.03);
+  text-transform: uppercase;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.description {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  max-width: 900px;
+  margin-bottom: 4rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 6rem;
+}
+
+.card {
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.card:hover::before {
+  transform: translateX(100%);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(6, 182, 212, 0.15), 0 0 1px 1px rgba(6, 182, 212, 0.3);
+  border-color: rgba(6, 182, 212, 0.25);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: rgba(6, 182, 212, 0.1);
+  color: var(--color-primary);
+  margin-bottom: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .iconWrapper {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #fff 0%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.cardDesc {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Tools Integration section styling */
+.toolsSection {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 5rem;
+}
+
+.toolsTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.toolsSubtext {
+  color: var(--color-text-muted);
+  text-align: center;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 3rem auto;
+  font-weight: 300;
+}
+
+.toolsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.toolBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.75rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.toolIcon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  transition: all 0.3s ease;
+}
+
+/* Hover transitions with custom brand colors */
+.toolBadge[data-tool="unreal"]:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.toolBadge[data-tool="unity"]:hover {
+  border-color: #229c8f;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(34, 156, 143, 0.2);
+  background: rgba(34, 156, 143, 0.03);
+}
+
+.toolBadge[data-tool="maya"]:hover {
+  border-color: #37a5cc;
+  color: #37a5cc;
+  box-shadow: 0 0 20px rgba(55, 165, 204, 0.2);
+  background: rgba(55, 165, 204, 0.03);
+}
+
+.toolBadge[data-tool="houdini"]:hover {
+  border-color: #f37021;
+  color: #f37021;
+  box-shadow: 0 0 20px rgba(243, 112, 33, 0.2);
+  background: rgba(243, 112, 33, 0.03);
+}
+
+.toolBadge[data-tool="zbrush"]:hover {
+  border-color: #e02f2f;
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(224, 47, 47, 0.2);
+  background: rgba(224, 47, 47, 0.03);
+}
+
+.toolBadge[data-tool="substance"]:hover {
+  border-color: #e11d48;
+  color: #e11d48;
+  box-shadow: 0 0 20px rgba(225, 29, 72, 0.2);
+  background: rgba(225, 29, 72, 0.03);
+}
+
+.toolBadge:hover .toolIcon {
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .capabilities {
+    padding: 5rem 1.5rem;
+  }
+  .title {
+    font-size: 2rem;
+  }
+  .description {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+  .toolsSection {
+    padding-top: 3rem;
+  }
+  .toolsTitle {
+    font-size: 1.5rem;
+  }
+  .toolBadge {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}

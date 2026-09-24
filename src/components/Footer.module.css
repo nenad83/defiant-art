@@ -1,0 +1,153 @@
+.footer {
+  position: relative;
+  width: 100%;
+  padding: 3.5rem 2rem 2rem;
+  background: linear-gradient(to bottom, transparent, rgba(6, 182, 212, 0.04) 40%, rgba(11, 17, 32, 0.95));
+}
+
+/* Top glowing separator line */
+.glowLine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(6, 182, 212, 0.15) 20%,
+    rgba(6, 182, 212, 0.5) 50%,
+    rgba(6, 182, 212, 0.15) 80%,
+    transparent 100%
+  );
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+/* ── Brand ── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  object-fit: contain;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.35));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.7));
+  transform: scale(1.06);
+}
+
+.brandName {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  background: linear-gradient(135deg, #f8fafc 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Motto ── */
+.motto {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  max-width: 460px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+/* ── Nav links ── */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+}
+
+.navLink {
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  transition: color 0.25s ease;
+}
+
+.navLink:hover {
+  color: var(--color-primary);
+}
+
+/* ── Social icons ── */
+.socials {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.socialIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--color-text-muted);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.socialIcon:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 18px rgba(6, 182, 212, 0.3);
+}
+
+/* ── Copyright ── */
+.copyright {
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.5);
+  letter-spacing: 0.04em;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--glass-border);
+  width: 100%;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .brandName {
+    font-size: 1.15rem;
+  }
+
+  .motto {
+    font-size: 0.85rem;
+  }
+
+  .socialIcon {
+    width: 38px;
+    height: 38px;
+  }
+}
