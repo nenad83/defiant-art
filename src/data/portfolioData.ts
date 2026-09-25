@@ -178,14 +178,14 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = rawItems.map((item) => {
   const folder = item.folderPath;
   const count = item.imageCount || 0;
 
-  // 1.png is always the thumbnail image
-  const src = item.src || (folder ? `${folder}/1.png` : '');
+  // 1.webp is always the thumbnail image
+  const src = item.src || (folder ? `${folder}/1.webp` : '');
 
   const workflowImages =
     item.workflowImages && item.workflowImages.length > 0
       ? item.workflowImages
       : folder && count > 0
-        ? Array.from({ length: count }, (_, i) => `${folder}/${i + 1}.png`)
+        ? Array.from({ length: count }, (_, i) => `${folder}/${i + 1}.webp`)
         : [src];
 
   const projectOverview = item.projectOverview || item.description;
