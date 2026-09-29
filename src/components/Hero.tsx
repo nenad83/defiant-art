@@ -4,21 +4,32 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import styles from './Hero.module.css';
 import HoneycombCanvas from './HoneycombCanvas';
 
-const SLIDES = [
+interface Slide {
+  bg: string;
+  wireframe?: string; // Path to wireframe image (revealed through honeycomb cells when provided)
+  title: string;
+  subtitle: string;
+  tagline: string;
+}
+
+const SLIDES: Slide[] = [
   {
     bg: '/images/FordBlack.jpg',
+    wireframe: '', // Leave empty to show page background (#0b1120), or provide a wireframe image path
     title: 'Defiant Art',
     subtitle: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
     tagline: 'Premium Outsourcing Studio',
   },
   {
     bg: '/images/Ferrari.jpg',
+    wireframe: '',
     title: 'Hard Surface & Vehicles',
     subtitle: 'Engineered AAA game-ready vehicles and intricate hard surface assets, driven by an uncompromising passion for life-like detail and technical excellence.',
     tagline: 'AAA Production Ready Assets',
   },
   {
     bg: '/images/Image11.png',
+    wireframe: '',
     title: 'Real-Time Environments',
     subtitle: 'Where boundless digital worlds come alive in real time.',
     tagline: 'Next-Gen Engine Integration',
@@ -66,7 +77,15 @@ export default function Hero() {
 
   return (
     <section className={styles.hero}>
-      <HoneycombCanvas zIndex={3} radius={36} hoverRadius={220} gridColor="rgba(255, 255, 255, 0.05)" />
+      <HoneycombCanvas
+        zIndex={3}
+        radius={36}
+        hoverRadius={220}
+        gridColor="rgba(255, 255, 255, 0.05)"
+        maskColor="11, 17, 32"
+        maskOpacity={1.0}
+        revealImage={SLIDES[currentSlide]?.wireframe}
+      />
       {/* Background Image Container */}
       <div className={styles.bgContainer}>
         {SLIDES.map((slide, index) => (

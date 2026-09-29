@@ -9,6 +9,40 @@ interface HoneycombCanvasProps {
   hoverRadius?: number; // hover interaction radius
   radius?: number; // hexagon size radius
   zIndex?: number; // z-index positioning
+  excludeHeader?: boolean; // prevent honeycomb effect from appearing behind/in the header
+  headerOffset?: number; // optional manual override for header bottom position
+  maskColor?: string; // rgb values for background color to reveal (default '11, 17, 32' for #0b1120)
+  maskOpacity?: number; // opacity of the background mask (default 1.0 for solid cut-through)
+  revealImage?: string; // optional wireframe/secondary image to reveal inside the hexes
+}
+
+// Helper to compute object-fit: cover positioning on canvas
+function getCoverDimensions(
+  imgWidth: number,
+  imgHeight: number,
+  containerWidth: number,
+  containerHeight: number
+) {
+  const imgRatio = imgWidth / imgHeight;
+  const containerRatio = containerWidth / containerHeight;
+  let renderWidth = 0;
+  let renderHeight = 0;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  if (containerRatio > imgRatio) {
+    renderWidth = containerWidth;
+    renderHeight = containerWidth / imgRatio;
+    offsetX = 0;
+    offsetY = (containerHeight - renderHeight) / 2;
+  } else {
+    renderHeight = containerHeight;
+    renderWidth = containerHeight * imgRatio;
+    offsetX = (containerWidth - renderWidth) / 2;
+    offsetY = 0;
+  }
+
+  return { renderWidth, renderHeight, offsetX, offsetY };
 }
 
 export default function HoneycombCanvas({
@@ -18,8 +52,30 @@ export default function HoneycombCanvas({
   hoverRadius = 75,
   radius = 8,
   zIndex = 0,
+  excludeHeader = true,
+  headerOffset,
+  maskColor = '11, 17, 32',
+  maskOpacity = 1.0,
+  revealImage,
 }: HoneycombCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const revealImgRef = useRef<HTMLImageElement | null>(null);
+
+  // Preload wireframe/reveal image when provided
+  useEffect(() => {
+    if (!revealImage) {
+      revealImgRef.current = null;
+      return;
+    }
+    const img = new Image();
+    img.src = revealImage;
+    img.onload = () => {
+      revealImgRef.current = img;
+    };
+    img.onerror = () => {
+      revealImgRef.current = null;
+    };
+  }, [revealImage]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -34,6 +90,28 @@ export default function HoneycombCanvas({
     let animationFrameId: number;
     let width = 0;
     let height = 0;
+
+    // Header bottom boundary relative to parent element
+    let headerBottom = 0;
+
+    const updateHeaderBottom = () => {
+      if (!excludeHeader) {
+        headerBottom = 0;
+        return;
+      }
+      if (typeof headerOffset === 'number') {
+        headerBottom = headerOffset;
+        return;
+      }
+      const header = document.querySelector('header');
+      if (header && parent) {
+        const hRect = header.getBoundingClientRect();
+        const pRect = parent.getBoundingClientRect();
+        headerBottom = Math.max(0, hRect.bottom - pRect.top);
+      } else {
+        headerBottom = 0;
+      }
+    };
 
     // Mouse coordinates relative to parent element
     let mouseX: number | null = null;
@@ -70,7 +148,7 @@ export default function HoneycombCanvas({
 
       ctx.setTransform(1, 0, 0, 1, 0, 0); // Reset scale to avoid cumulative multiplication
       ctx.scale(dpr, dpr);
-      console.log(`[HoneycombCanvas] Resized to: ${width}x${height} at dpr ${dpr}`);
+      updateHeaderBottom();
     };
 
     const resizeObserver = new ResizeObserver(() => {
@@ -79,15 +157,33 @@ export default function HoneycombCanvas({
     resizeObserver.observe(parent);
     handleResize();
 
+    // Scroll listener to update header bottom offset relative to hero
+    const onScroll = () => {
+      updateHeaderBottom();
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', updateHeaderBottom);
+
     // Mouse listeners on parent element
     const onMouseMove = (e: MouseEvent) => {
       const rect = parent.getBoundingClientRect();
       mouseX = e.clientX - rect.left;
       mouseY = e.clientY - rect.top;
+
+      // If mouse is inside header area, disable active hover triggering
+      if (excludeHeader && mouseY < headerBottom) {
+        isHovering = false;
+      } else {
+        isHovering = true;
+      }
     };
 
-    const onMouseEnter = () => {
-      isHovering = true;
+    const onMouseEnter = (e: MouseEvent) => {
+      const rect = parent.getBoundingClientRect();
+      const currentY = e.clientY - rect.top;
+      if (!excludeHeader || currentY >= headerBottom) {
+        isHovering = true;
+      }
     };
 
     const onMouseLeave = () => {
@@ -120,6 +216,19 @@ export default function HoneycombCanvas({
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
+      // Lazily resolve header bottom if not yet available
+      if (excludeHeader && headerBottom === 0) {
+        updateHeaderBottom();
+      }
+
+      ctx.save();
+      // Clip rendering to strictly below the header bottom edge
+      if (excludeHeader && headerBottom > 0) {
+        ctx.beginPath();
+        ctx.rect(0, headerBottom, width, Math.max(0, height - headerBottom));
+        ctx.clip();
+      }
+
       // Periodically regenerate sparkle targets for edge randomisation
       const now = performance.now();
       if (now - lastSparkleRefresh > SPARKLE_REFRESH_MS) {
@@ -133,16 +242,26 @@ export default function HoneycombCanvas({
       const cols = Math.ceil(width / colSpacing) + 2;
       const rows = Math.ceil(height / rowSpacing) + 2;
 
-      for (let rRow = -1; rRow < rows; rRow++) {
+      // Start row calculation: skip rows entirely above the header bottom line
+      const startRow = excludeHeader && headerBottom > 0
+        ? Math.max(-1, Math.floor((headerBottom - radius) / rowSpacing))
+        : -1;
+
+      for (let rRow = startRow; rRow < rows; rRow++) {
         for (let cCol = -1; cCol < cols; cCol++) {
           // Center coordinate for the hexagon
           const cx = cCol * colSpacing + (rRow % 2 === 0 ? 0 : colSpacing / 2);
           const cy = rRow * rowSpacing;
 
+          // Skip hexagons entirely inside the header area
+          if (excludeHeader && cy + radius < headerBottom) {
+            continue;
+          }
+
           const key = `${cCol},${rRow}`;
 
           let targetOpacity = 0;
-          if (isHovering && mouseX !== null && mouseY !== null) {
+          if (isHovering && mouseX !== null && mouseY !== null && (!excludeHeader || mouseY >= headerBottom)) {
             const dx = cx - mouseX;
             const dy = cy - mouseY;
             const dist = Math.sqrt(dx * dx + dy * dy);
@@ -194,28 +313,52 @@ export default function HoneycombCanvas({
 
           const drawRadius = radius * 0.93; // 93% radius to create a sleek border gap between tiles
 
-          // 2. Draw active glowing overlay
+          // Draw active hexagon
           if (currentOpacity > 0) {
             ctx.save();
-            
-            // Shadows for neon glow effect
-            ctx.shadowColor = `rgba(${activeColor}, ${currentOpacity * 0.95})`;
-            ctx.shadowBlur = 12 * currentOpacity;
 
-            // Fill glow inside hexagon
-            ctx.fillStyle = `rgba(${activeColor}, ${currentOpacity * 0.22})`;
+            // 1. Draw glowing neon border outline first (with outer neon glow)
+            ctx.shadowColor = `rgba(${activeColor}, ${currentOpacity * 0.95})`;
+            ctx.shadowBlur = 10 * currentOpacity;
+            ctx.strokeStyle = `rgba(${activeColor}, ${currentOpacity * 0.9})`;
+            ctx.lineWidth = 1.5;
             drawHexagon(ctx, cx, cy, drawRadius);
+            ctx.stroke();
+
+            // 2. Fill the interior with SOLID page background color (#0b1120)
+            // This completely blocks out the carousel image underneath and cleans any inner glow bleed,
+            // revealing the pure background color of the site inside the hexagon!
+            const solidOpacity = Math.min(1, currentOpacity * 2.5);
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = `rgba(${maskColor}, ${solidOpacity * maskOpacity})`;
+            drawHexagon(ctx, cx, cy, drawRadius - 0.75);
             ctx.fill();
 
-            // Glow outline
-            ctx.strokeStyle = `rgba(${activeColor}, ${currentOpacity * 0.85})`;
-            ctx.lineWidth = 1.25;
-            ctx.stroke();
+            // 3. If a wireframe/reveal image is loaded, render it inside the hexagon
+            const revealImg = revealImgRef.current;
+            if (revealImg && revealImg.complete && revealImg.naturalWidth > 0) {
+              ctx.save();
+              drawHexagon(ctx, cx, cy, drawRadius - 0.75);
+              ctx.clip();
+
+              const { renderWidth, renderHeight, offsetX, offsetY } = getCoverDimensions(
+                revealImg.naturalWidth,
+                revealImg.naturalHeight,
+                width,
+                height
+              );
+
+              ctx.globalAlpha = currentOpacity;
+              ctx.drawImage(revealImg, offsetX, offsetY, renderWidth, renderHeight);
+              ctx.restore();
+            }
 
             ctx.restore();
           }
         }
       }
+
+      ctx.restore();
 
       animationFrameId = requestAnimationFrame(draw);
     };
@@ -228,12 +371,14 @@ export default function HoneycombCanvas({
 
     return () => {
       resizeObserver.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', updateHeaderBottom);
       parent.removeEventListener('mousemove', onMouseMove);
       parent.removeEventListener('mouseenter', onMouseEnter);
       parent.removeEventListener('mouseleave', onMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [activeColor, gridColor, hoverRadius, radius]);
+  }, [activeColor, gridColor, hoverRadius, radius, excludeHeader, headerOffset, maskColor, maskOpacity]);
 
   return (
     <canvas
