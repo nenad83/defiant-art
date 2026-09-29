@@ -17,12 +17,12 @@ const SLIDES: Slide[] = [
     bg: '/images/FordBlack.jpg',
     wireframe: '', // Leave empty to show page background (#0b1120), or provide a wireframe image path
     title: 'Defiant Art',
-    subtitle: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    subtitle: 'Defiant Art - Where art defies limits.',
     tagline: 'Premium Outsourcing Studio',
   },
   {
-    bg: '/images/Ferrari.jpg',
-    wireframe: '',
+    bg: '/images/ferrari_ontop.jpg',
+    wireframe: '/images/ferrarireveal.jpg',
     title: 'Hard Surface & Vehicles',
     subtitle: 'Engineered AAA game-ready vehicles and intricate hard surface assets, driven by an uncompromising passion for life-like detail and technical excellence.',
     tagline: 'AAA Production Ready Assets',
@@ -39,6 +39,16 @@ const SLIDES: Slide[] = [
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const autoplayRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Preload all reveal/wireframe images so they appear with zero latency
+  useEffect(() => {
+    SLIDES.forEach((slide) => {
+      if (slide.wireframe) {
+        const img = new Image();
+        img.src = slide.wireframe;
+      }
+    });
+  }, []);
 
   const startAutoplay = useCallback(() => {
     if (autoplayRef.current) {

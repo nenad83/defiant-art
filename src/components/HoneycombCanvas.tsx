@@ -69,12 +69,16 @@ export default function HoneycombCanvas({
     }
     const img = new Image();
     img.src = revealImage;
-    img.onload = () => {
+    if (img.complete && img.naturalWidth > 0) {
       revealImgRef.current = img;
-    };
-    img.onerror = () => {
-      revealImgRef.current = null;
-    };
+    } else {
+      img.onload = () => {
+        revealImgRef.current = img;
+      };
+      img.onerror = () => {
+        revealImgRef.current = null;
+      };
+    }
   }, [revealImage]);
 
   useEffect(() => {
@@ -247,6 +251,13 @@ export default function HoneycombCanvas({
         ? Math.max(-1, Math.floor((headerBottom - radius) / rowSpacing))
         : -1;
 
+      // Check if reveal image is ready and precalculate its cover dimensions once per frame
+      const revealImg = revealImgRef.current;
+      const hasRevealImg = Boolean(revealImg && revealImg.complete && revealImg.naturalWidth > 0);
+      const coverDims = hasRevealImg && revealImg
+        ? getCoverDimensions(revealImg.naturalWidth, revealImg.naturalHeight, width, height)
+        : null;
+
       for (let rRow = startRow; rRow < rows; rRow++) {
         for (let cCol = -1; cCol < cols; cCol++) {
           // Center coordinate for the hexagon
@@ -335,21 +346,20 @@ export default function HoneycombCanvas({
             ctx.fill();
 
             // 3. If a wireframe/reveal image is loaded, render it inside the hexagon
-            const revealImg = revealImgRef.current;
-            if (revealImg && revealImg.complete && revealImg.naturalWidth > 0) {
+            if (revealImg && coverDims) {
               ctx.save();
               drawHexagon(ctx, cx, cy, drawRadius - 0.75);
               ctx.clip();
 
-              const { renderWidth, renderHeight, offsetX, offsetY } = getCoverDimensions(
-                revealImg.naturalWidth,
-                revealImg.naturalHeight,
-                width,
-                height
+              const revealAlpha = Math.min(1, currentOpacity * 2.5);
+              ctx.globalAlpha = revealAlpha;
+              ctx.drawImage(
+                revealImg,
+                coverDims.offsetX,
+                coverDims.offsetY,
+                coverDims.renderWidth,
+                coverDims.renderHeight
               );
-
-              ctx.globalAlpha = currentOpacity;
-              ctx.drawImage(revealImg, offsetX, offsetY, renderWidth, renderHeight);
               ctx.restore();
             }
 
