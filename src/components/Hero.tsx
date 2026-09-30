@@ -14,8 +14,8 @@ interface Slide {
 
 const SLIDES: Slide[] = [
   {
-    bg: '/images/FordBlack.jpg',
-    wireframe: '', // Leave empty to show page background (#0b1120), or provide a wireframe image path
+    bg: '/images/Frontal_Ferrari.jpg',
+    wireframe: '/images/Frontal_Ferrari_clay.jpg',
     title: 'Defiant Art',
     subtitle: 'Defiant Art - Where art defies limits.',
     tagline: 'Premium Outsourcing Studio',
@@ -28,8 +28,8 @@ const SLIDES: Slide[] = [
     tagline: 'AAA Production Ready Assets',
   },
   {
-    bg: '/images/Image11.png',
-    wireframe: '',
+    bg: '/images/Porsche962C_Takefuji_VRAY_Frontal_Color.png',
+    wireframe: '/images/Porsche962C_Takefuji_VRAY_Frontal_Wireframe.png',
     title: 'Real-Time Environments',
     subtitle: 'Where boundless digital worlds come alive in real time.',
     tagline: 'Next-Gen Engine Integration',
@@ -56,7 +56,7 @@ export default function Hero() {
     }
     autoplayRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % SLIDES.length);
-    }, 6000);
+    }, 8000);
   }, []);
 
   const stopAutoplay = useCallback(() => {
