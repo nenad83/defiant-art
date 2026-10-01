@@ -13,8 +13,8 @@
 .heroBanner {
   position: relative;
   width: 100%;
-  height: 60vh;
-  min-height: 420px;
+  height: 75vh;
+  min-height: 560px;
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
@@ -24,9 +24,9 @@
 .heroBg {
   position: absolute;
   inset: 0;
-  background-image: url('https://picsum.photos/1920/900?random=10');
+  background-image: url('/about/AboutUsPage.jpg');
   background-size: cover;
-  background-position: center 30%;
+  background-position: center 40%;
   z-index: 1;
 }
 
@@ -34,12 +34,11 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(11, 17, 32, 0.35) 0%,
-    rgba(11, 17, 32, 0.85) 70%,
-    var(--color-bg) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(11, 17, 32, 0.2) 0%,
+      rgba(11, 17, 32, 0.55) 65%,
+      rgba(11, 17, 32, 0.9) 88%,
+      var(--color-bg) 100%);
   z-index: 2;
 }
 
@@ -115,11 +114,16 @@
 }
 
 .aboutText {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   line-height: 1.9;
   font-weight: 300;
   color: var(--color-text-muted);
   max-width: 900px;
+  margin-bottom: 1.5rem;
+}
+
+.aboutText:last-child {
+  margin-bottom: 0;
 }
 
 /* Check-list items */
@@ -127,8 +131,13 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.25rem 2rem;
-  margin-top: 3rem;
+  margin-top: 3.5rem;
+  margin-bottom: 4.5rem;
   max-width: 900px;
+}
+
+.storySection {
+  margin-top: 4.5rem;
 }
 
 .checkItem {
@@ -162,7 +171,7 @@
   max-width: 1200px;
   margin: 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
 }
 
 /* ----------  Get In Touch  ---------- */
@@ -302,12 +311,10 @@
 .missionSection {
   padding: 6rem 2rem 8rem;
   position: relative;
-  background: linear-gradient(
-    180deg,
-    var(--color-bg) 0%,
-    rgba(6, 182, 212, 0.03) 50%,
-    var(--color-bg) 100%
-  );
+  background: linear-gradient(180deg,
+      var(--color-bg) 0%,
+      rgba(6, 182, 212, 0.03) 50%,
+      var(--color-bg) 100%);
 }
 
 .missionContent {
@@ -375,7 +382,7 @@
 .processNumber {
   font-size: 3rem;
   font-weight: 900;
-  background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(6,182,212,0.15) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(6, 182, 212, 0.15) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   margin-bottom: 1rem;
@@ -460,6 +467,7 @@
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
+
   .processGrid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -470,26 +478,33 @@
     height: 45vh;
     min-height: 320px;
   }
+
   .heroTitle {
     font-size: 3rem;
   }
+
   .heroWatermark {
     font-size: 5rem;
   }
+
   .sectionTitle,
   .studioTitle,
   .missionTitle {
     font-size: 2rem;
   }
+
   .touchTitle {
     font-size: 2rem;
   }
+
   .checkList {
     grid-template-columns: 1fr;
   }
+
   .processGrid {
     grid-template-columns: 1fr;
   }
+
   .aboutSection,
   .touchSection,
   .studioSection,

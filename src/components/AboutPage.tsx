@@ -6,12 +6,12 @@ import Header from './Header';
 import styles from './AboutPage.module.css';
 
 const CHECKLIST = [
-  'We challenge the boundaries of quality',
-  'We design the most suited pipeline for you',
-  'We leverage cutting-edge technology',
-  'We optimize customer care',
-  'We check and beta-test each asset before submission',
-  'We provide continuous project management support',
+  'Precision and detail at every stage',
+  'Pipelines tailored to each project',
+  'Visual quality balanced with performance',
+  'From concept, CAD or scan to final asset',
+  'Production-ready assets, thoroughly validated',
+  'Clear communication from brief to delivery',
 ];
 
 const PROCESS_STEPS = [
@@ -85,9 +85,23 @@ export default function AboutPage() {
             <div className={styles.sectionBadge}>About</div>
           </div>
 
-          <p className={styles.aboutText}>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-          </p>
+          <div className={styles.aboutContent}>
+            <p className={styles.aboutText}>
+              Defiant Art is a multidisciplinary digital studio specializing in high-end 3D production, with a strong focus on vehicles, hard surface design, real-time environments and interactive digital experiences.
+            </p>
+            <p className={styles.aboutText}>
+              We bring together artistic craftsmanship and technical production expertise to create digital assets and experiences for automotive, entertainment, industrial and technology-driven projects.
+            </p>
+            <p className={styles.aboutText}>
+              From highly detailed vehicles and digital replicas to game-ready assets, visualization and immersive real-time environments, our work is built around one principle: every detail should have a purpose.
+            </p>
+            <p className={styles.aboutText}>
+              We believe the strongest digital work happens when art and engineering are treated as part of the same process. Form, materials, lighting, optimization and technical implementation all contribute to the final experience.
+            </p>
+            <p className={styles.aboutText}>
+              That combination of creativity and precision is what defines Defiant Art.
+            </p>
+          </div>
 
           <div className={styles.checkList}>
             {CHECKLIST.map((item, i) => (
@@ -100,6 +114,26 @@ export default function AboutPage() {
                 {item}
               </div>
             ))}
+          </div>
+
+          {/* ===  Our Story  === */}
+          <div className={styles.storySection}>
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>Our Story</h2>
+              <div className={styles.sectionBadge}>Story</div>
+            </div>
+
+            <div className={styles.aboutContent}>
+              <p className={styles.aboutText}>
+                Defiant Art grew from a passion for 3D and a career that began with professional training in game design and animation before moving into freelance production in 2017.
+              </p>
+              <p className={styles.aboutText}>
+                What started with independent 3D projects evolved through years of work across automotive, hard surface, visualization, AAA game production and real-time experiences. Along the way, collaborations with artists, developers and studios showed us the value of bringing different disciplines together.
+              </p>
+              <p className={styles.aboutText}>
+                Defiant Art was created as the next step in that journey: a studio built around shared expertise, technical precision and a drive to create work that goes beyond the expected. Defy the conformity in pursuit for excellence and perfection.
+              </p>
+            </div>
           </div>
         </div>
       </section>

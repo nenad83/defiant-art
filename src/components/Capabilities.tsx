@@ -4,10 +4,10 @@ import styles from './Capabilities.module.css';
 
 const STATS = [
   {
-    id: 'complexity',
-    number: '150K+',
-    title: 'Asset Complexity Limit',
-    desc: 'Average polygon limit optimized for AAA sub-division hero assets and next-gen hardware.',
+    id: 'projects',
+    number: '220',
+    title: 'Projects Shipped',
+    desc: 'A track record of turning briefs into finished, client-ready works.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
@@ -17,20 +17,8 @@ const STATS = [
     )
   },
   {
-    id: 'compliance',
-    number: '99.8%',
-    title: 'Target Frame-Budget',
-    desc: 'Rigorous optimization standard, ensuring zero frame drops or memory overages on final targets.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" />
-        <polyline points="12 6 12 12 16 14" />
-      </svg>
-    )
-  },
-  {
-    id: 'experience',
-    number: '50+',
+    id: 'shipped-titles',
+    number: '4',
     title: 'AAA Shipped Titles',
     desc: 'Co-development and art-outsourcing support provided across industry-leading franchises.',
     icon: (
@@ -44,13 +32,24 @@ const STATS = [
     )
   },
   {
-    id: 'savings',
-    number: '4.8ms',
-    title: 'Render Time Savings',
-    desc: 'Average engine frame-time reduction achieved via custom LOD scripts and material consolidation.',
+    id: 'reviews',
+    number: '91',
+    title: 'Verified Client Reviews',
+    desc: 'Backed by a 100% job success score and Top Rated Plus status on Upwork.',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+      <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+        <path d="M484-120q-17 0-28.5-11.5T444-160q0-7 3-14.5t9-13.5l171-171q6-6 6-14.5t-6-14.5q-6-6-14.5-5.5T598-387L428-217q-6 6-13 9t-15 3q-17 0-28.5-11.5T360-245q0-10 3-16.5t8-11.5l171-171q6-6 6-14t-6-14q-6-6-14-6t-14 6L343-302q-6 6-13 9t-16 3q-16 0-28-12t-12-28q0-8 3-15t9-13l170-170q6-6 6-14.5t-6-14.5q-6-6-14-6t-14 6L258-386q-5 5-12 8t-17 3q-17 0-28.5-11.5T189-415q0-8 3-15t9-13l196-196q11-11 27.5-10t27.5 12l122 122q11 11 26 17.5t30 6.5q32 0 56-22.5t24-57.5q0-14-5-29t-18-28L550-765q-11-11-14.5-24t3.5-25q9-15 23-22t31-7q21 0 43 10t40 28l169 170q18 18 26.5 40t8.5 51q0 20-9 40.5T845-466L512-132q-8 8-14 10t-14 2ZM116-475q-19-14-28.5-33.5T78-550q0-23 9.5-45t27.5-40l169-170q17-17 37.5-26t43.5-9q25 0 48.5 9t40.5 26l205 205q5 5 8.5 12.5T671-572q0 17-11.5 28.5T631-532q-8 0-15.5-3.5T603-544L480-666q-23-23-56.5-23T367-666L179-478q-13 13-30.5 13.5T116-475Z"/>
+      </svg>
+    )
+  },
+  {
+    id: 'countries',
+    number: '36',
+    title: 'Countries Served',
+    desc: 'Trusted by clients worldwide across games, visualization, product, immersive 3D, and language barriers.',
+    icon: (
+      <svg viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
+        <path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/>
       </svg>
     )
   }
@@ -124,17 +123,21 @@ export default function Capabilities() {
         </div>
 
         <p className={styles.description}>
-          We optimize digital assets to push visual boundaries without breaking performance. Our technical artists build robust models fully compliant with target frame rates and engine limitations.
+          Our team creates 3D work that performs in AR/VR/game and VFX production.
+          <br /><br />
+          Game-ready assets, product visualizations, architectural environments, and immersive worlds—built with the detail, structure, and technical discipline as required to ship.
         </p>
 
         {/* Stats Grid */}
         <div className={styles.grid}>
           {STATS.map((stat) => (
             <div key={stat.id} className={`${styles.card} glass`}>
-              <div className={styles.iconWrapper}>
-                {stat.icon}
+              <div className={styles.cardTop}>
+                <span className={styles.number}>{stat.number}</span>
+                <div className={styles.iconWrapper}>
+                  {stat.icon}
+                </div>
               </div>
-              <span className={styles.number}>{stat.number}</span>
               <h3 className={styles.cardTitle}>{stat.title}</h3>
               <p className={styles.cardDesc}>{stat.desc}</p>
             </div>

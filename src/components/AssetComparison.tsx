@@ -145,7 +145,7 @@ function ComparisonCard({ title, clay, final }: CardProps) {
         </div>
 
         {/* Snap Preset Buttons */}
-        <div className={styles.buttonGroup}>
+        {/* <div className={styles.buttonGroup}>
           <button
             onClick={() => setSliderValue(100)}
             className={`${styles.snapButton} ${sliderValue === 100 ? styles.activeButton : ''}`}
@@ -164,7 +164,7 @@ function ComparisonCard({ title, clay, final }: CardProps) {
           >
             Custom
           </button>
-        </div>
+        </div> */}
       </div>
     </div>
   );

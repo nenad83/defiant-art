@@ -89,8 +89,10 @@ export default function Hero() {
     <section className={styles.hero}>
       <HoneycombCanvas
         zIndex={3}
-        radius={36}
-        hoverRadius={220}
+        radius={52}
+        hoverRadius={240}
+        fadeOutSpeed={0.068}
+        fadeInSpeed={0.24}
         gridColor="rgba(255, 255, 255, 0.05)"
         maskColor="11, 17, 32"
         maskOpacity={1.0}

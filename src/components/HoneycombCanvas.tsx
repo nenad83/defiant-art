@@ -14,6 +14,8 @@ interface HoneycombCanvasProps {
   maskColor?: string; // rgb values for background color to reveal (default '11, 17, 32' for #0b1120)
   maskOpacity?: number; // opacity of the background mask (default 1.0 for solid cut-through)
   revealImage?: string; // optional wireframe/secondary image to reveal inside the hexes
+  fadeOutSpeed?: number; // speed of fade-out trail decay
+  fadeInSpeed?: number; // speed of fade-in reaction
 }
 
 // Helper to compute object-fit: cover positioning on canvas
@@ -57,6 +59,8 @@ export default function HoneycombCanvas({
   maskColor = '11, 17, 32',
   maskOpacity = 1.0,
   revealImage,
+  fadeOutSpeed = 0.068,
+  fadeInSpeed = 0.24,
 }: HoneycombCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const revealImgRef = useRef<HTMLImageElement | null>(null);
@@ -272,17 +276,27 @@ export default function HoneycombCanvas({
           const key = `${cCol},${rRow}`;
 
           let targetOpacity = 0;
+          let dist = Infinity;
+          const innerNoFlickerRadius = radius * 1.85;
+
           if (isHovering && mouseX !== null && mouseY !== null && (!excludeHeader || mouseY >= headerBottom)) {
             const dx = cx - mouseX;
             const dy = cy - mouseY;
-            const dist = Math.sqrt(dx * dx + dy * dy);
+            dist = Math.sqrt(dx * dx + dy * dy);
             if (dist < hoverRadius) {
-              targetOpacity = 1 - dist / hoverRadius;
+              if (dist <= innerNoFlickerRadius) {
+                targetOpacity = 1;
+              } else {
+                targetOpacity = 1 - (dist - innerNoFlickerRadius) / (hoverRadius - innerNoFlickerRadius);
+              }
             }
           }
 
           // --- Edge sparkle randomisation ---
-          if (targetOpacity > 0 && targetOpacity < EDGE_ZONE) {
+          // Protect hexes within 1-hex radius of the mouse from flickering
+          const isInnerNoFlickerZone = dist <= innerNoFlickerRadius;
+
+          if (!isInnerNoFlickerZone && targetOpacity > 0 && targetOpacity < EDGE_ZONE) {
             // Lazily initialise sparkle for this cell
             if (!cellSparkleTarget.has(key)) {
               const seed = Math.random();
@@ -300,8 +314,8 @@ export default function HoneycombCanvas({
             if (sparkle < SPARKLE_HIDE_CUTOFF) {
               targetOpacity = 0;
             }
-          } else if (targetOpacity === 0) {
-            // Clean up sparkle state for cells no longer in range
+          } else {
+            // Clean up sparkle state for cells in the stable inner zone or no longer in range
             cellSparkle.delete(key);
             cellSparkleTarget.delete(key);
           }
@@ -309,13 +323,13 @@ export default function HoneycombCanvas({
           let currentOpacity = cellOpacities.get(key) || 0;
           if (targetOpacity > currentOpacity) {
             // Fade-in speed (faster reaction)
-            currentOpacity += (targetOpacity - currentOpacity) * 0.18;
+            currentOpacity += (targetOpacity - currentOpacity) * fadeInSpeed;
           } else {
-            // Fade-out speed (slower fade-out for trail effect)
-            currentOpacity += (targetOpacity - currentOpacity) * 0.04;
+            // Fade-out speed (faster dissipation of older hexes)
+            currentOpacity += (targetOpacity - currentOpacity) * fadeOutSpeed;
           }
 
-          if (currentOpacity < 0.002) {
+          if (currentOpacity < 0.003) {
             currentOpacity = 0;
             cellOpacities.delete(key);
           } else {
@@ -336,10 +350,8 @@ export default function HoneycombCanvas({
             drawHexagon(ctx, cx, cy, drawRadius);
             ctx.stroke();
 
-            // 2. Fill the interior with SOLID page background color (#0b1120)
-            // This completely blocks out the carousel image underneath and cleans any inner glow bleed,
-            // revealing the pure background color of the site inside the hexagon!
-            const solidOpacity = Math.min(1, currentOpacity * 2.5);
+            // 2. Fill the interior with page background color (#0b1120)
+            const solidOpacity = Math.min(1, currentOpacity * 1.25);
             ctx.shadowBlur = 0;
             ctx.fillStyle = `rgba(${maskColor}, ${solidOpacity * maskOpacity})`;
             drawHexagon(ctx, cx, cy, drawRadius - 0.75);
@@ -351,7 +363,7 @@ export default function HoneycombCanvas({
               drawHexagon(ctx, cx, cy, drawRadius - 0.75);
               ctx.clip();
 
-              const revealAlpha = Math.min(1, currentOpacity * 2.5);
+              const revealAlpha = Math.min(1, currentOpacity * 1.25);
               ctx.globalAlpha = revealAlpha;
               ctx.drawImage(
                 revealImg,

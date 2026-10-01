@@ -82,21 +82,32 @@
   background: rgba(15, 23, 42, 0.6);
 }
 
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
 .iconWrapper {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
-  border-radius: 10px;
-  background: rgba(6, 182, 212, 0.1);
-  color: var(--color-primary);
-  margin-bottom: 1.5rem;
-  transition: transform 0.3s ease;
+  color: #fff;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.iconWrapper svg {
+  width: 100%;
+  height: 100%;
 }
 
 .card:hover .iconWrapper {
-  transform: scale(1.1) rotate(5deg);
+  transform: scale(1.08);
+  color: var(--color-primary);
 }
 
 .number {
@@ -104,10 +115,7 @@
   font-weight: 800;
   color: #fff;
   line-height: 1;
-  margin-bottom: 0.75rem;
-  background: linear-gradient(135deg, #fff 0%, var(--color-primary) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin-bottom: 0;
   display: inline-block;
 }
 
