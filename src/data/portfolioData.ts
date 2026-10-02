@@ -5,11 +5,26 @@ export interface TechnicalSpecs {
   optimization: string;
 }
 
+export interface CategoryFilter {
+  id: string;
+  label: string;
+  slug: string;
+}
+
+export const PORTFOLIO_CATEGORIES: CategoryFilter[] = [
+  { id: 'all', label: 'All Projects', slug: 'all' },
+  { id: 'vehicles', label: 'Vehicles & Hard Surface', slug: 'vehicles-hard-surface' },
+  { id: 'games', label: 'Games, Worlds, Characters & Assets', slug: 'games-worlds' },
+  { id: 'product', label: 'Product & Industrial Design', slug: 'product-industrial' },
+  { id: 'architecture', label: 'Architecture & Digital Environments', slug: 'architecture-environments' },
+];
+
 export interface PortfolioItem {
   id: string;
   src: string;
   title: string;
   category: string;
+  categorySlug: string;
   description: string;
   polyCount: string;
   textureRes: string;
@@ -36,7 +51,8 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
       folderPath: '/portfolio/porsche_962c',
       imageCount: 10,
       title: 'Porsche 962C',
-      category: 'Vehicles & Automotive',
+      category: 'Vehicles & Hard Surface',
+      categorySlug: 'vehicles-hard-surface',
       description: 'High-precision 3D model of the legendary Porsche 962C endurance race car, engineered to AAA game standards with intricate hard-surface topology, carbon fiber monocoque, realistic PBR shaders, and full cockpit detail.',
       polyCount: '120,000 Tris',
       textureRes: '8K PBR Maps',
@@ -52,125 +68,170 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
       result: 'The final asset combines historical accuracy and high-fidelity surface treatment with the optimization required for real-time and interactive applications. The Porsche 962C was prepared for both high-quality visualization and real-time deployment, allowing the same digital asset to serve as a detailed visual representation of the original vehicle while remaining suitable for interactive digital experiences.',
     },
     {
-      id: 'armor',
-      src: '/images/portfolio_2.png',
-      title: 'Medieval Knight Armor',
-      category: 'Character & Gear',
-      description: 'Full-body plate armor featuring intricate engravings, cloth dynamics, and realistic metal patina engineered for real-time engine rendering.',
-      polyCount: '62,000 Tris',
-      textureRes: '4K PBR',
-      software: 'ZBrush, Marvelous Designer, Substance Painter',
-      workflowImages: ['/images/portfolio_2.png', '/images/portfolio_2.png', '/images/portfolio_2.png'],
+      id: 'legend_car',
+      folderPath: '/portfolio/legend_car',
+      src: '/portfolio/legend_car/1.jpg',
+      workflowImages: [
+        '/portfolio/legend_car/1.jpg',
+        '/portfolio/legend_car/Black_Frontal.jpg',
+        '/portfolio/legend_car/black34side.jpg',
+        '/portfolio/legend_car/RedBull_RightSIde.jpg',
+        '/portfolio/legend_car/TrackmonstrBlack_Rear.jpg',
+        '/portfolio/legend_car/trackmonstr_sand_front.jpg',
+        '/portfolio/legend_car/Rear_CloseUp.jpg',
+        '/portfolio/legend_car/Dashboard.jpg',
+        '/portfolio/legend_car/OnlyFrame.png',
+        '/portfolio/legend_car/Without Chassis.png',
+        '/portfolio/legend_car/Chassis_Texture_Dense.png',
+        '/portfolio/legend_car/Rear_Chequered_dense.png',
+        '/portfolio/legend_car/Frontal_Clean.00000.png',
+        '/portfolio/legend_car/allpartslaidout.png',
+        '/portfolio/legend_car/packs.jpg',
+        '/portfolio/legend_car/blender.jpg',
+        '/portfolio/legend_car/Wireframe.jpg',
+        '/portfolio/legend_car/wireframeright.jpg',
+        '/portfolio/legend_car/Gemini_Generated_Image_fggakffggakffgga.jpg',
+      ],
+      title: 'Legend Car',
+      category: 'Vehicles & Hard Surface',
+      categorySlug: 'vehicles-hard-surface',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
     },
     {
-      id: 'mech',
-      src: '/images/portfolio_3.png',
-      title: 'Combat Mech Warrior',
-      category: 'Hard Surface & Robotics',
-      description: 'Heavy tactical combat mech with articulated mechanical joints, hydraulic lines, and weathered armor plating built for high-action environments.',
-      polyCount: '95,000 Tris',
-      textureRes: '8K PBR Maps',
-      software: '3ds Max, ZBrush, Substance Painter',
-      workflowImages: ['/images/portfolio_3.png', '/images/portfolio_3.png', '/images/portfolio_3.png'],
+      id: 'bike',
+      folderPath: '/portfolio/bike',
+      src: '/portfolio/bike/1.png',
+      workflowImages: [
+        '/portfolio/bike/1.png',
+        '/portfolio/bike/2.png',
+        '/portfolio/bike/3.png',
+        '/portfolio/bike/4.png',
+        '/portfolio/bike/5.png',
+        '/portfolio/bike/6.png',
+        '/portfolio/bike/7.png',
+        '/portfolio/bike/8.png',
+        '/portfolio/bike/9.png',
+      ],
+      title: 'Bike',
+      category: 'Product & Industrial Design',
+      categorySlug: 'product-industrial',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
     },
     {
-      id: 'spellbook',
-      src: '/images/portfolio_4.png',
-      title: 'Ancient Spell Book',
-      category: 'Props & Environment',
-      description: 'Mystical ancient grimoire featuring hand-crafted leather binding, metallic corner ornamentation, and aged parchment pages.',
-      polyCount: '12,500 Tris',
-      textureRes: '2K PBR',
-      software: 'Blender, ZBrush, Substance Painter',
-      workflowImages: ['/images/portfolio_4.png', '/images/portfolio_4.png', '/images/portfolio_4.png'],
+      id: 'windows',
+      folderPath: '/portfolio/windows',
+      src: '/portfolio/windows/Together_DA.jpg',
+      workflowImages: [
+        '/portfolio/windows/Together_DA.jpg',
+        '/portfolio/windows/Window_03.jpg',
+        '/portfolio/windows/Window_03AO.jpg',
+        '/portfolio/windows/Cam1_Nimbus.png',
+        '/portfolio/windows/Cam1_Nimbus_plain.png',
+      ],
+      title: 'Windows',
+      category: 'Product & Industrial Design',
+      categorySlug: 'product-industrial',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
     },
     {
-      id: 'vehicle',
-      src: '/images/portfolio_5.png',
-      title: 'Cyberpunk Motorcycle',
-      category: 'Vehicles & Automotive',
-      description: 'Futuristic neon cyberpunk motorcycle with realistic suspension geometry, custom tire treads, and illuminated glowing accents.',
-      polyCount: '78,000 Tris',
-      textureRes: '4K PBR',
-      software: 'Blender, Substance Painter, Unreal Engine 5',
-      workflowImages: ['/images/portfolio_5.png', '/images/portfolio_5.png', '/images/portfolio_5.png'],
+      id: 'project_1',
+      folderPath: '/portfolio/project_1',
+      src: '/portfolio/project_1/1.png',
+      workflowImages: [
+        '/portfolio/project_1/1.png',
+        '/portfolio/project_1/2.png',
+        '/portfolio/project_1/3.png',
+        '/portfolio/project_1/4.jpg',
+      ],
+      title: 'Project 1',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
     },
     {
-      id: 'creature',
-      src: '/images/portfolio_6.png',
-      title: 'Alien Bio-Creature',
-      category: 'Creature Design',
-      description: 'Organic alien bio-creature asset sculpted with intricate epidermal detail, subsurface scattering shaders, and game-ready rigging.',
-      polyCount: '54,000 Tris',
-      textureRes: '4K PBR SSS',
-      software: 'ZBrush, Maya, Substance Painter',
-      workflowImages: ['/images/portfolio_6.png', '/images/portfolio_6.png', '/images/portfolio_6.png'],
-    },
-    {
-      id: 'dragon',
-      src: '/images/portfolio_7.png',
-      title: 'Dragon Head Bust',
-      category: 'Creature & Sculpting',
-      description: 'Fantasy dragon head bust with detailed scale texturing, horned crest, and realistic specular eye shading.',
-      polyCount: '38,000 Tris',
-      textureRes: '4K PBR',
-      software: 'ZBrush, Substance Painter',
-      workflowImages: ['/images/portfolio_7.png', '/images/portfolio_7.png', '/images/portfolio_7.png'],
-    },
-    {
-      id: 'treasure',
-      src: '/images/portfolio_8.png',
-      title: 'Ornate Treasure Chest',
-      category: 'Props & Environment',
-      description: 'Stylized pirate treasure chest with wrought iron banding, glowing gem inlay, and modular lid animation state.',
-      polyCount: '18,000 Tris',
-      textureRes: '2K PBR',
-      software: 'Blender, Substance Painter',
-      workflowImages: ['/images/portfolio_8.png', '/images/portfolio_8.png', '/images/portfolio_8.png'],
-    },
-    {
-      id: 'staff',
-      src: '/images/portfolio_9.png',
-      title: 'Crystal Mage Staff',
-      category: 'Weapons & Magic',
-      description: 'Enchanted mage staff featuring a floating crystal core, wrapped leather grip, and emissive rune channels.',
-      polyCount: '22,000 Tris',
-      textureRes: '2K PBR Emissive',
-      software: 'ZBrush, Blender, Substance Painter',
-      workflowImages: ['/images/portfolio_9.png', '/images/portfolio_9.png', '/images/portfolio_9.png'],
-    },
-    {
-      id: 'airship',
-      src: '/images/portfolio_10.png',
-      title: 'Steampunk Airship',
-      category: 'Vehicles & Concept',
-      description: 'Intricate steampunk airship featuring brass propellers, balloon rigging, and wood plank deck construction.',
-      polyCount: '88,000 Tris',
-      textureRes: '4K PBR',
-      software: '3ds Max, Substance Painter, Marmoset',
-      workflowImages: ['/images/portfolio_10.png', '/images/portfolio_10.png', '/images/portfolio_10.png'],
-    },
-    {
-      id: 'shield',
-      src: '/images/portfolio_11.png',
-      title: 'Runic War Shield',
-      category: 'Weapons & Equipment',
-      description: 'Heavy nord-inspired war shield with battle damage, forged steel boss, and painted runic insignia.',
-      polyCount: '14,000 Tris',
-      textureRes: '2K PBR',
-      software: 'ZBrush, Substance Painter',
-      workflowImages: ['/images/portfolio_11.png', '/images/portfolio_11.png', '/images/portfolio_11.png'],
-    },
-    {
-      id: 'helmet',
-      src: '/images/portfolio_12.png',
-      title: 'Sci-Fi Space Helmet',
-      category: 'Gear & Hard Surface',
-      description: 'Tactical astronaut helmet with gold-coated reflective visor, life support hoses, and HUD decal graphics.',
-      polyCount: '32,000 Tris',
-      textureRes: '4K PBR',
-      software: 'Blender, ZBrush, Substance Painter',
-      workflowImages: ['/images/portfolio_12.png', '/images/portfolio_12.png', '/images/portfolio_12.png'],
+      id: 'far_from_home',
+      folderPath: '/portfolio/far_from_home',
+      src: '/portfolio/far_from_home/Screenshot 2026-10-01 220559.png',
+      workflowImages: [
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220559.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220609.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220623.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220633.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220642.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220656.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220704.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220712.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220719.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220747.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220755.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220807.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220815.png',
+        '/portfolio/far_from_home/Screenshot 2026-10-01 220826.png',
+      ],
+      title: 'Far From Home',
+      category: 'Games, Worlds, Characters & Assets',
+      categorySlug: 'games-worlds',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
     },
   ];
 
@@ -188,9 +249,11 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = rawItems.map((item) => {
         ? Array.from({ length: count }, (_, i) => `${folder}/${i + 1}.webp`)
         : [src];
 
-  const projectOverview = item.projectOverview || item.description;
+  const projectOverview = item.projectOverview !== undefined ? item.projectOverview : (item.description || '');
 
-  const production = item.production || 'Designed and developed following modern AAA studio production standards. Built through multi-pass high-poly sculpting, low-poly retopology optimization, UV unwrapping, and realistic PBR material baking.';
+  const production = item.production !== undefined
+    ? item.production
+    : 'Designed and developed following modern AAA studio production standards. Built through multi-pass high-poly sculpting, low-poly retopology optimization, UV unwrapping, and realistic PBR material baking.';
 
   const technicalSpecs: TechnicalSpecs = item.technicalSpecs || {
     modeling: 'Subdivision surface modeling with clean quads, crisp edge loops, and accurate hard-surface form language.',
@@ -199,7 +262,9 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = rawItems.map((item) => {
     optimization: 'Engine-ready topology with balanced polygon density, efficient UV atlas packing, and LOD hierarchy support.',
   };
 
-  const result = item.result || 'AAA quality production asset fully prepared for real-time rendering, interactive simulation, or cinematic presentation.';
+  const result = item.result !== undefined
+    ? item.result
+    : 'AAA quality production asset fully prepared for real-time rendering, interactive simulation, or cinematic presentation.';
 
   return {
     ...item,
@@ -222,4 +287,9 @@ export function getPortfolioItemById(id: string): PortfolioItem | undefined {
   );
 }
 
-
+export function getCategoryBySlug(slug: string): CategoryFilter | undefined {
+  const s = slug.toLowerCase();
+  return PORTFOLIO_CATEGORIES.find(
+    (c) => c.slug === s || c.id === s
+  );
+}

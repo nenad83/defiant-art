@@ -129,88 +129,106 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
               <div className={styles.headerSection}>
                 <div className={styles.badge}>Production Asset</div>
                 <h1 className={styles.title}>{item.title}</h1>
-                <div className={styles.category}>{item.category}</div>
+                {item.category && <div className={styles.category}>{item.category}</div>}
               </div>
 
               {/* SECTION 2: PROJECT OVERVIEW */}
-              <div className={styles.infoBlock}>
-                <h3 className={styles.blockTitle}>Project Overview</h3>
-                <p className={styles.blockText}>{item.projectOverview}</p>
-              </div>
+              {item.projectOverview && (
+                <div className={styles.infoBlock}>
+                  <h3 className={styles.blockTitle}>Project Overview</h3>
+                  <p className={styles.blockText}>{item.projectOverview}</p>
+                </div>
+              )}
 
               {/* SECTION 3: PRODUCTION */}
-              <div className={styles.infoBlock}>
-                <h3 className={styles.blockTitle}>Production</h3>
-                <p className={styles.blockText}>{item.production}</p>
-              </div>
+              {item.production && (
+                <div className={styles.infoBlock}>
+                  <h3 className={styles.blockTitle}>Production</h3>
+                  <p className={styles.blockText}>{item.production}</p>
+                </div>
+              )}
 
               {/* SECTION 4: TECHNICAL SPECIFICATIONS */}
-              <div className={styles.infoBlock}>
-                <h3 className={styles.blockTitle}>Technical Specifications</h3>
+              {(item.technicalSpecs?.modeling || item.technicalSpecs?.texturing || item.technicalSpecs?.rendering || item.technicalSpecs?.optimization) && (
+                <div className={styles.infoBlock}>
+                  <h3 className={styles.blockTitle}>Technical Specifications</h3>
 
-                {/* Sub-specifications: Modeling, Texturing, Rendering, Optimization */}
-                <div className={styles.subSpecsGrid}>
-                  <div className={styles.subSpecCard}>
-                    <div className={styles.subSpecHeader}>
-                      <h4 className={styles.subSpecTitle}>Modeling</h4>
-                    </div>
-                    <p className={styles.subSpecText}>{item.technicalSpecs.modeling}</p>
-                  </div>
+                  {/* Sub-specifications: Modeling, Texturing, Rendering, Optimization */}
+                  <div className={styles.subSpecsGrid}>
+                    {item.technicalSpecs.modeling && (
+                      <div className={styles.subSpecCard}>
+                        <div className={styles.subSpecHeader}>
+                          <h4 className={styles.subSpecTitle}>Modeling</h4>
+                        </div>
+                        <p className={styles.subSpecText}>{item.technicalSpecs.modeling}</p>
+                      </div>
+                    )}
 
-                  <div className={styles.subSpecCard}>
-                    <div className={styles.subSpecHeader}>
-                      <h4 className={styles.subSpecTitle}>Texturing</h4>
-                    </div>
-                    <p className={styles.subSpecText}>{item.technicalSpecs.texturing}</p>
-                  </div>
+                    {item.technicalSpecs.texturing && (
+                      <div className={styles.subSpecCard}>
+                        <div className={styles.subSpecHeader}>
+                          <h4 className={styles.subSpecTitle}>Texturing</h4>
+                        </div>
+                        <p className={styles.subSpecText}>{item.technicalSpecs.texturing}</p>
+                      </div>
+                    )}
 
-                  <div className={styles.subSpecCard}>
-                    <div className={styles.subSpecHeader}>
-                      <h4 className={styles.subSpecTitle}>Rendering</h4>
-                    </div>
-                    <p className={styles.subSpecText}>{item.technicalSpecs.rendering}</p>
-                  </div>
+                    {item.technicalSpecs.rendering && (
+                      <div className={styles.subSpecCard}>
+                        <div className={styles.subSpecHeader}>
+                          <h4 className={styles.subSpecTitle}>Rendering</h4>
+                        </div>
+                        <p className={styles.subSpecText}>{item.technicalSpecs.rendering}</p>
+                      </div>
+                    )}
 
-                  <div className={styles.subSpecCard}>
-                    <div className={styles.subSpecHeader}>
-                      <h4 className={styles.subSpecTitle}>Optimization</h4>
-                    </div>
-                    <p className={styles.subSpecText}>{item.technicalSpecs.optimization}</p>
+                    {item.technicalSpecs.optimization && (
+                      <div className={styles.subSpecCard}>
+                        <div className={styles.subSpecHeader}>
+                          <h4 className={styles.subSpecTitle}>Optimization</h4>
+                        </div>
+                        <p className={styles.subSpecText}>{item.technicalSpecs.optimization}</p>
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* SECTION 5: RESULT */}
-              <div className={styles.infoBlock}>
-                <h3 className={styles.blockTitle}>Result</h3>
-                <p className={styles.blockText}>{item.result}</p>
-              </div>
+              {item.result && (
+                <div className={styles.infoBlock}>
+                  <h3 className={styles.blockTitle}>Result</h3>
+                  <p className={styles.blockText}>{item.result}</p>
+                </div>
+              )}
             </div>
 
             {/* Mobile Expand/Collapse Control with Fade Overlay */}
-            <div className={styles.mobileExpandContainer}>
-              <button
-                className={styles.seeMoreBtn}
-                onClick={toggleTextExpand}
-                aria-label={isTextExpanded ? "Show Less Details" : "Show More Details"}
-              >
-                {isTextExpanded ? (
-                  <>
-                    See Less
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <polyline points="18 15 12 9 6 15"></polyline>
-                    </svg>
-                  </>
-                ) : (
-                  <>
-                    See More
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
-                      <polyline points="6 9 12 15 18 9"></polyline>
-                    </svg>
-                  </>
-                )}
-              </button>
-            </div>
+            {Boolean(item.projectOverview || item.production || item.result || item.technicalSpecs?.modeling) && (
+              <div className={styles.mobileExpandContainer}>
+                <button
+                  className={styles.seeMoreBtn}
+                  onClick={toggleTextExpand}
+                  aria-label={isTextExpanded ? "Show Less Details" : "Show More Details"}
+                >
+                  {isTextExpanded ? (
+                    <>
+                      See Less
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <polyline points="18 15 12 9 6 15"></polyline>
+                      </svg>
+                    </>
+                  ) : (
+                    <>
+                      See More
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
