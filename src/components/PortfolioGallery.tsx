@@ -4,44 +4,57 @@ import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './PortfolioGallery.module.css';
-import { PORTFOLIO_ITEMS, PORTFOLIO_CATEGORIES } from '@/data/portfolioData';
+import { PORTFOLIO_ITEMS, PORTFOLIO_CATEGORIES, getCategoryBySlug } from '@/data/portfolioData';
 
 interface PortfolioGalleryProps {
   /** Number of items to display (default: 8 for home, 12 for portfolio page) */
   itemCount?: number;
   /** Whether to show the section header (title + badge + description) */
   showHeader?: boolean;
+  /** Controlled active category slug */
+  activeCategory?: string;
+  /** Callback when category is clicked */
+  onCategoryChange?: (slug: string) => void;
 }
 
-function PortfolioGalleryInner({ itemCount = 12, showHeader = true }: PortfolioGalleryProps) {
+function PortfolioGalleryInner({
+  itemCount = 12,
+  showHeader = true,
+  activeCategory: controlledActiveCategory,
+  onCategoryChange,
+}: PortfolioGalleryProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
 
   const getMatchedCategory = (param: string | null) => {
     if (!param) return 'all';
-    const matched = PORTFOLIO_CATEGORIES.find(
-      (c) =>
-        c.slug.toLowerCase() === param.toLowerCase() ||
-        c.id.toLowerCase() === param.toLowerCase()
-    );
-    return matched ? matched.slug : 'all';
+    const cat = getCategoryBySlug(param);
+    return cat ? cat.slug : 'all';
   };
 
-  const [activeCategory, setActiveCategory] = useState<string>(() =>
+  const [internalCategory, setInternalCategory] = useState<string>(() =>
     getMatchedCategory(searchParams.get('category'))
   );
 
   // Sync category with URL query param (?category=...)
   useEffect(() => {
-    setActiveCategory(getMatchedCategory(searchParams.get('category')));
-  }, [searchParams]);
+    if (controlledActiveCategory === undefined) {
+      setInternalCategory(getMatchedCategory(searchParams.get('category')));
+    }
+  }, [searchParams, controlledActiveCategory]);
+
+  const activeCategory = controlledActiveCategory !== undefined ? controlledActiveCategory : internalCategory;
 
   const handleCategoryClick = (slug: string) => {
-    setActiveCategory(slug);
-    if (slug === 'all') {
-      router.replace('/portfolio', { scroll: false });
+    if (onCategoryChange) {
+      onCategoryChange(slug);
     } else {
-      router.replace(`/portfolio?category=${slug}`, { scroll: false });
+      setInternalCategory(slug);
+      if (slug === 'all') {
+        router.replace('/portfolio', { scroll: false });
+      } else {
+        router.replace(`/portfolio?category=${slug}`, { scroll: false });
+      }
     }
   };
 
@@ -49,7 +62,16 @@ function PortfolioGalleryInner({ itemCount = 12, showHeader = true }: PortfolioG
     if (activeCategory === 'all') {
       return PORTFOLIO_ITEMS.slice(0, itemCount);
     }
-    return PORTFOLIO_ITEMS.filter((item) => item.categorySlug === activeCategory);
+    return PORTFOLIO_ITEMS.filter((item) => {
+      if (item.categorySlug === activeCategory) return true;
+      if (
+        activeCategory === 'automotive-design-visualizations' &&
+        (item.categorySlug === 'vehicles-hard-surface' || item.categorySlug === 'automotive-design-visualizations')
+      ) {
+        return true;
+      }
+      return false;
+    });
   }, [activeCategory, itemCount]);
 
   return (
@@ -74,7 +96,13 @@ function PortfolioGalleryInner({ itemCount = 12, showHeader = true }: PortfolioG
             const count =
               cat.slug === 'all'
                 ? PORTFOLIO_ITEMS.length
-                : PORTFOLIO_ITEMS.filter((item) => item.categorySlug === cat.slug).length;
+                : PORTFOLIO_ITEMS.filter(
+                    (item) =>
+                      item.categorySlug === cat.slug ||
+                      (cat.slug === 'automotive-design-visualizations' &&
+                        (item.categorySlug === 'vehicles-hard-surface' ||
+                          item.categorySlug === 'automotive-design-visualizations'))
+                  ).length;
 
             const isActive = activeCategory === cat.slug;
 

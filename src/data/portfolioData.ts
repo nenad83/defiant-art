@@ -9,14 +9,57 @@ export interface CategoryFilter {
   id: string;
   label: string;
   slug: string;
+  heroLead?: string;
+  heroDescription?: string[];
 }
 
 export const PORTFOLIO_CATEGORIES: CategoryFilter[] = [
   { id: 'all', label: 'All Projects', slug: 'all' },
-  { id: 'vehicles', label: 'Vehicles & Hard Surface', slug: 'vehicles-hard-surface' },
-  { id: 'games', label: 'Games, Worlds, Characters & Assets', slug: 'games-worlds' },
-  { id: 'product', label: 'Product & Industrial Design', slug: 'product-industrial' },
-  { id: 'architecture', label: 'Architecture & Digital Environments', slug: 'architecture-environments' },
+  {
+    id: 'vehicles',
+    label: 'Automotive Design & Visualizations',
+    slug: 'automotive-design-visualizations',
+    heroLead: 'From original concepts to faithful digital replicas.',
+    heroDescription: [
+      'We develop automotive concepts, detailed vehicle assets and visualizations for games, configurators, cinematic productions, digital preservation and AR/VR experiences.',
+      'Our experience spans complete vehicle production for RaceRoom Racing Experience, game-ready vehicles for Drive Beyond Horizons, cinematic automotive assets for the Genesis Magma project and historically accurate digital twins for the Banzai Collection. This breadth of work brings a deep understanding of vehicle design, construction and materials to every project.',
+      'Alongside recreating existing vehicles, we develop original concept designs—exploring proportions, surface language and exterior and interior details to transform early ideas into fully realized digital models. From precise bodywork and mechanical components to authentic finishes and subtle wear, every detail supports the vehicle’s identity and intended use.',
+      'Working from sketches, CAD, scans and photographic references, we tailor each asset to its application: optimized for games and interactive configurators, detailed for cinematic visualization, prepared for AR/VR integration or faithfully reconstructed for digital preservation.',
+    ],
+  },
+  {
+    id: 'games',
+    label: 'Games, Worlds, Characters & Assets',
+    slug: 'games-worlds',
+    heroLead: 'Complete game development, from initial concept to playable release.',
+    heroDescription: [
+      'We develop complete games and interactive experiences, bringing together game design, programming, art and animation. Our capabilities cover the full production process from defining gameplay and visual direction to building, integrating, optimizing and testing the finished experience.',
+      'We create characters, creatures, vehicles, props and environments, alongside the rigging and animation that bring them to life. Every asset is prepared for its role in the game, with topology, textures, materials and levels of detail tailored to the target platform and performance requirements.',
+      'Whether delivering a full game or supporting an existing production, we build cohesive worlds and responsive experiences. Our work spans gameplay systems, level development, character animation, cinematics, interface implementation and engine integration, ensuring the creative and technical elements work together as a complete, playable whole.',
+    ],
+  },
+  {
+    id: 'product',
+    label: 'Product, Hard Surface & Industrial Design',
+    slug: 'product-industrial',
+    heroLead: 'Product visuals that communicate detail, function and identity.',
+    heroDescription: [
+      'We create product visualizations, hard surface models and CGI for advertising, marketing and digital presentation. From consumer products to machinery and industrial equipment, we turn complex forms into clear, compelling imagery that highlights what makes each product distinctive.',
+      'Working from existing designs, CAD files, sketches and photographic references, we develop detailed 3D models with carefully crafted materials, lighting and composition. Our work spans studio renders, lifestyle imagery, close-up detail shots and animations that reveal features, components and functionality.',
+      'Whether for a product launch, e-commerce listing, campaign or interactive presentation, we tailor each visual to the brand, audience and platform. We also prepare models for 3D printing, supporting physical display and presentation.',
+    ],
+  },
+  {
+    id: 'architecture',
+    label: 'Architecture & Digital Environments',
+    slug: 'architecture-environments',
+    heroLead: 'From blueprint to visualization to manufactured reality.',
+    heroDescription: [
+      'We develop architectural, interior and exterior visualizations grounded in blueprints, technical drawings and real-world construction. Our capabilities extend to the design and production of manufacturable units, connecting digital representation with an understanding of how each element is built, assembled and finished.',
+      'The units shown in our visualizations are also produced. That practical experience informs our approach to dimensions, materials, detailing and assembly, ensuring the designs we present can be translated into physical form.',
+      'From individual units to complete spaces, we combine design development, technical modeling and visualization to support both production and presentation. Still imagery, cinematic walkthroughs and interactive experiences communicate the finished design with clarity, accuracy and atmosphere.',
+    ],
+  },
 ];
 
 export interface PortfolioItem {
@@ -51,8 +94,8 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
       folderPath: '/portfolio/porsche_962c',
       imageCount: 10,
       title: 'Porsche 962C',
-      category: 'Vehicles & Hard Surface',
-      categorySlug: 'vehicles-hard-surface',
+      category: 'Automotive Design & Visualizations',
+      categorySlug: 'automotive-design-visualizations',
       description: 'High-precision 3D model of the legendary Porsche 962C endurance race car, engineered to AAA game standards with intricate hard-surface topology, carbon fiber monocoque, realistic PBR shaders, and full cockpit detail.',
       polyCount: '120,000 Tris',
       textureRes: '8K PBR Maps',
@@ -93,8 +136,8 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
         '/portfolio/legend_car/Gemini_Generated_Image_fggakffggakffgga.jpg',
       ],
       title: 'Legend Car',
-      category: 'Vehicles & Hard Surface',
-      categorySlug: 'vehicles-hard-surface',
+      category: 'Automotive Design & Visualizations',
+      categorySlug: 'automotive-design-visualizations',
       description: '',
       polyCount: '',
       textureRes: '',
@@ -125,7 +168,7 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
         '/portfolio/bike/9.png',
       ],
       title: 'Bike',
-      category: 'Product & Industrial Design',
+      category: 'Product, Hard Surface & Industrial Design',
       categorySlug: 'product-industrial',
       description: '',
       polyCount: '',
@@ -153,7 +196,7 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
         '/portfolio/windows/Cam1_Nimbus_plain.png',
       ],
       title: 'Windows',
-      category: 'Product & Industrial Design',
+      category: 'Product, Hard Surface & Industrial Design',
       categorySlug: 'product-industrial',
       description: '',
       polyCount: '',
@@ -289,7 +332,16 @@ export function getPortfolioItemById(id: string): PortfolioItem | undefined {
 
 export function getCategoryBySlug(slug: string): CategoryFilter | undefined {
   const s = slug.toLowerCase();
+  if (
+    s === 'vehicles' ||
+    s === 'vehicles-hard-surface' ||
+    s === 'automotive-design-visualizations' ||
+    s === 'automotive-design' ||
+    s === 'automotive'
+  ) {
+    return PORTFOLIO_CATEGORIES.find((c) => c.id === 'vehicles');
+  }
   return PORTFOLIO_CATEGORIES.find(
-    (c) => c.slug === s || c.id === s
+    (c) => c.slug.toLowerCase() === s || c.id.toLowerCase() === s
   );
 }

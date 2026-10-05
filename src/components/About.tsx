@@ -15,12 +15,12 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     id: 'vehicles',
-    titleLine1: 'VEHICLES &',
-    titleLine2: 'HARD SURFACE',
+    titleLine1: 'AUTOMOTIVE DESIGN &',
+    titleLine2: 'VISUALIZATIONS',
     image: '/about/01_automotive_02.jpg',
     accentColor: '#00d2ff',
     accentGlow: 'rgba(0, 210, 255, 0.35)',
-    href: '/portfolio?category=vehicles-hard-surface',
+    href: '/portfolio?category=automotive-design-visualizations',
   },
   {
     id: 'games',
@@ -33,7 +33,7 @@ const SERVICES: ServiceItem[] = [
   },
   {
     id: 'product',
-    titleLine1: 'PRODUCT &',
+    titleLine1: 'PRODUCT, HARD SURFACE &',
     titleLine2: 'INDUSTRIAL DESIGN',
     image: '/about/03_product_design_industrial_01.jpg',
     accentColor: '#10b981',

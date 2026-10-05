@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from './Header';
+import MeetTheTeam from './MeetTheTeam';
 import styles from './AboutPage.module.css';
 
 const CHECKLIST = [
@@ -177,6 +178,11 @@ export default function AboutPage() {
           </Link>
         </div>
       </section>
+
+      <div className={styles.divider} />
+
+      {/* ===  Meet The Team  === */}
+      <MeetTheTeam />
 
       <div className={styles.divider} />
 
