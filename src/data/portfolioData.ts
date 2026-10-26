@@ -31,11 +31,11 @@ export const PORTFOLIO_CATEGORIES: CategoryFilter[] = [
     id: 'games',
     label: 'Games, Worlds, Characters & Assets',
     slug: 'games-worlds',
-    heroLead: 'Complete game development, from initial concept to playable release.',
+    heroLead: 'Game concepts, production assets and the groundwork for a convincing pitch.',
     heroDescription: [
-      'We develop complete games and interactive experiences, bringing together game design, programming, art and animation. Our capabilities cover the full production process from defining gameplay and visual direction to building, integrating, optimizing and testing the finished experience.',
-      'We create characters, creatures, vehicles, props and environments, alongside the rigging and animation that bring them to life. Every asset is prepared for its role in the game, with topology, textures, materials and levels of detail tailored to the target platform and performance requirements.',
-      'Whether delivering a full game or supporting an existing production, we build cohesive worlds and responsive experiences. Our work spans gameplay systems, level development, character animation, cinematics, interface implementation and engine integration, ensuring the creative and technical elements work together as a complete, playable whole.',
+      'Defiant Art helps shape game projects through concept art, game design, UI/UX and programming in Unreal Engine and Unity. Our studio brings these disciplines together to establish the visual direction, gameplay structure and technical foundations needed to move a project into development.',
+      'Characters, creatures, vehicles, props and environments are created alongside rigging and animation, with assets prepared for engine integration and optimized around the target platform’s requirements. Support can cover individual assets or coordinated work across art, design and programming.',
+      'For projects seeking funding or an audience, Defiant Art develops pitch presentations, project documentation and promotional visuals for publisher submissions and crowdfunding campaigns such as Kickstarter. Collaboration with a specialist market research company helps inform audience targeting, project positioning and campaign messaging through research and data.',
     ],
   },
   {

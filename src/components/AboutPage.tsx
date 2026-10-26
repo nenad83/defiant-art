@@ -183,7 +183,6 @@ export default function AboutPage() {
 
       {/* ===  Meet The Team  === */}
       <MeetTheTeam />
-
       <div className={styles.divider} />
 
       {/* ===  Our Studio  === */}
