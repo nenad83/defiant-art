@@ -58,8 +58,14 @@
 
 .navLeft, .navRight {
   display: flex;
-  gap: 2.5rem;
+  gap: 2rem;
   align-items: center;
+}
+
+@media (max-width: 1024px) and (min-width: 769px) {
+  .navLeft, .navRight {
+    gap: 1.25rem;
+  }
 }
 
 .link {
@@ -152,7 +158,7 @@
   }
 
   .mobileMenuOpen {
-    max-height: 300px;
+    max-height: 360px;
     opacity: 1;
     pointer-events: auto;
   }

@@ -34,6 +34,7 @@ export default function Header() {
           <nav className={styles.navLeft}>
             <Link href="/" className={styles.link}>Home</Link>
             <Link href="/portfolio" className={styles.link}>Portfolio</Link>
+            <Link href="/services" className={styles.link}>Services</Link>
           </nav>
         </div>
 
@@ -63,6 +64,7 @@ export default function Header() {
         <nav className={styles.mobileNav}>
           <Link href="/" className={styles.mobileLink} onClick={closeMenu}>Home</Link>
           <Link href="/portfolio" className={styles.mobileLink} onClick={closeMenu}>Portfolio</Link>
+          <Link href="/services" className={styles.mobileLink} onClick={closeMenu}>Services</Link>
           <Link href="/about" className={styles.mobileLink} onClick={closeMenu}>About us</Link>
           <Link href="/contact" className={styles.mobileLink} onClick={closeMenu}>Contact</Link>
         </nav>
