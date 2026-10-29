@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/Header';
+import ServiceImageSlider from '@/components/ServiceImageSlider';
 import { SERVICES_DATA } from '@/data/servicesData';
 import styles from './ServicesPage.module.css';
 
@@ -27,7 +28,27 @@ export default function ServicesPage() {
     const rows = document.querySelectorAll(`.${styles.serviceRow}`);
     rows.forEach((row) => observer.observe(row));
 
-    return () => observer.disconnect();
+    // Handle initial and dynamic anchor hash scroll
+    const scrollToHash = () => {
+      if (window.location.hash) {
+        const hashId = window.location.hash.replace('#', '');
+        const targetEl = document.getElementById(hashId);
+        if (targetEl) {
+          targetEl.classList.add(styles.inView);
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }, 150);
+        }
+      }
+    };
+
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('hashchange', scrollToHash);
+    };
   }, []);
 
   return (
@@ -102,7 +123,7 @@ export default function ServicesPage() {
           <div className={styles.sectionHeader}>
             <div className={styles.sectionBadge}>Services</div>
             <span className={styles.sectionTag}>What We Do</span>
-            <h2 className={styles.sectionTitle}>Four Pillars of Our Craft</h2>
+            <h2 className={styles.sectionTitle}>Our Production Capabilities</h2>
             <p className={styles.sectionDesc}>
               Every asset we deliver is guided by the same core principle: art and engineering treated as one process. Precision topology, life-like PBR shaders, and strict performance optimization.
             </p>
@@ -115,6 +136,7 @@ export default function ServicesPage() {
               return (
                 <div
                   key={service.id}
+                  id={service.id}
                   className={`${styles.serviceRow} ${isReverse ? styles.reverseRow : ''}`}
                   style={
                     {
@@ -131,13 +153,20 @@ export default function ServicesPage() {
                       aria-label={`View ${service.fullTitle} portfolio`}
                     >
                       <div className={styles.imageWrapper}>
-                        <Image
-                          src={service.image}
-                          alt={service.fullTitle}
-                          fill
-                          sizes="(max-width: 860px) 100vw, 600px"
-                          className={styles.cardImage}
-                        />
+                        {service.images && service.images.length > 1 ? (
+                          <ServiceImageSlider
+                            images={service.images}
+                            alt={service.fullTitle}
+                          />
+                        ) : (
+                          <Image
+                            src={service.image}
+                            alt={service.fullTitle}
+                            fill
+                            sizes="(max-width: 860px) 100vw, 600px"
+                            className={styles.cardImage}
+                          />
+                        )}
                       </div>
                       <div className={styles.cardOverlay} />
 
@@ -165,7 +194,7 @@ export default function ServicesPage() {
                       <span className={styles.itemTitleLine2}>{service.titleLine2}</span>
                     </div>
 
-                    <p className={styles.itemLead}>{service.lead}</p>
+                    {service.lead && <p className={styles.itemLead}>{service.lead}</p>}
 
                     {service.paragraphs.map((p, pIdx) => (
                       <p key={pIdx} className={styles.paragraph}>
@@ -174,24 +203,26 @@ export default function ServicesPage() {
                     ))}
 
                     {/* Features capability tags */}
-                    <div className={styles.featuresGrid}>
-                      {service.features.map((feature, fIdx) => (
-                        <span key={fIdx} className={styles.featurePill}>
-                          <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className={styles.featureCheck}
-                          >
-                            <polyline points="20 6 9 17 4 12" />
-                          </svg>
-                          {feature}
-                        </span>
-                      ))}
-                    </div>
+                    {service.features && service.features.length > 0 && (
+                      <div className={styles.featuresGrid}>
+                        {service.features.map((feature, fIdx) => (
+                          <span key={fIdx} className={styles.featurePill}>
+                            <svg
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              className={styles.featureCheck}
+                            >
+                              <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            {feature}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     {/* Explore Category Button */}
                     <Link href={service.href} className={styles.itemCta}>

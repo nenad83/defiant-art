@@ -81,6 +81,193 @@
   color: var(--color-primary);
 }
 
+/* ==========================================================================
+   SERVICES DROPDOWN STYLES
+   ========================================================================== */
+
+.dropdownWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.dropdownTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text);
+  transition: color 0.3s ease;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  padding: 0.5rem 0;
+}
+
+.dropdownTrigger:hover,
+.dropdownWrapper:hover .dropdownTrigger,
+.dropdownOpen .dropdownTrigger {
+  color: var(--color-primary);
+}
+
+.dropdownChevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.dropdownWrapper:hover .dropdownChevron,
+.dropdownOpen .dropdownChevron {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu Container */
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  min-width: 320px;
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(6, 182, 212, 0.12);
+  padding: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+  pointer-events: none;
+  z-index: 120;
+}
+
+/* Hover bridge so moving mouse to menu doesn't close it */
+.dropdownMenu::before {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 0;
+  right: 0;
+  height: 15px;
+}
+
+/* Glowing top accent border */
+.dropdownMenu::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+
+.dropdownWrapper:hover .dropdownMenu,
+.dropdownOpen .dropdownMenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropdownItem:hover {
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.dropdownItemText {
+  letter-spacing: 0.02em;
+}
+
+.dropdownItemArrow {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.2s ease;
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.dropdownItem:hover .dropdownItemArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mobile Dropdown Sublinks */
+.mobileServicesBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mobileServicesHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mobileChevronBtn {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  padding: 0.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileSubLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 0;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.mobileSubLink {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 0.35rem 1rem;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.mobileSubLink:hover {
+  color: var(--color-primary);
+}
+
 .menuBtn {
   background: none;
   border: none;
@@ -158,7 +345,8 @@
   }
 
   .mobileMenuOpen {
-    max-height: 360px;
+    max-height: 85vh;
+    overflow-y: auto;
     opacity: 1;
     pointer-events: auto;
   }
