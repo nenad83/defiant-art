@@ -143,7 +143,7 @@ function PortfolioGalleryInner({
 
                 {/* Gradient overlay (blends from left) */}
                 <div className={styles.folderFlap} />
-                <span className={styles.flapLabel}>{item.title}</span>
+                <span className={styles.flapLabel}>{item.shortTitle || item.title}</span>
               </Link>
             ))}
           </div>

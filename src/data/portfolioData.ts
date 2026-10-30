@@ -1,8 +1,18 @@
 export interface TechnicalSpecs {
-  modeling: string;
-  texturing: string;
-  rendering: string;
-  optimization: string;
+  modeling?: string;
+  modelingTitle?: string;
+  uvMapping?: string;
+  uvMappingTitle?: string;
+  texturing?: string;
+  texturingTitle?: string;
+  rendering?: string;
+  renderingTitle?: string;
+  production?: string;
+  productionTitle?: string;
+  optimization?: string;
+  optimizationTitle?: string;
+  livery?: string;
+  liveryTitle?: string;
 }
 
 export interface CategoryFilter {
@@ -66,6 +76,9 @@ export interface PortfolioItem {
   id: string;
   src: string;
   title: string;
+  shortTitle?: string;
+  subtitle?: string;
+  productionTitle?: string;
   category: string;
   categorySlug: string;
   description: string;
@@ -92,8 +105,24 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
     {
       id: 'porsche',
       folderPath: '/portfolio/porsche_962c',
-      imageCount: 10,
-      title: 'Porsche 962C',
+      src: '/portfolio/porsche_962c/1.webp',
+      workflowImages: [
+        '/videos/FrontEndTurn.webm',
+        '/portfolio/porsche_962c/1.webp',
+        '/portfolio/porsche_962c/2.webp',
+        '/portfolio/porsche_962c/3.webp',
+        '/portfolio/porsche_962c/4.webp',
+        '/portfolio/porsche_962c/5.webp',
+        '/portfolio/porsche_962c/Porsche962C_Takefuji_VRAY_Frontal_Color.png',
+        '/portfolio/porsche_962c/Porsche962C_Takefuji_VRAY_Frontal_Clay.png',
+        '/portfolio/porsche_962c/6.webp',
+        '/portfolio/porsche_962c/7.webp',
+        '/portfolio/porsche_962c/8.webp',
+        '/portfolio/porsche_962c/9.webp',
+        '/portfolio/porsche_962c/10.webp',
+      ],
+      title: 'Porsche 962 Takefuji',
+      shortTitle: 'Porsche 962 Takefuji',
       category: 'Automotive Design & Visualizations',
       categorySlug: 'automotive-design-visualizations',
       description: 'High-precision 3D model of the legendary Porsche 962C endurance race car, engineered to AAA game standards with intricate hard-surface topology, carbon fiber monocoque, realistic PBR shaders, and full cockpit detail.',
@@ -135,7 +164,154 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
         '/portfolio/legend_car/wireframeright.jpg',
         '/portfolio/legend_car/Gemini_Generated_Image_fggakffggakffgga.jpg',
       ],
-      title: 'Legend Car',
+      title: "Ford '34 Legend Car | Vehicle Development",
+      shortTitle: "Legend Car",
+      subtitle: 'Automotive Design & Game-Ready Production',
+      productionTitle: 'Production & Development',
+      category: 'Automotive Design & Visualizations',
+      categorySlug: 'automotive-design-visualizations',
+      description: "Automotive Design & Game-Ready Production — Originally commissioned by a private client who owned and raced the vehicle, the Ford '34 Legend Car project began with the reconstruction and redesign of an existing coupe into a sedan configuration, expanded into a comprehensive game-ready asset.",
+      polyCount: 'Game-Ready Modular Asset',
+      textureRes: 'Multi-UDIM PBR Workflow',
+      software: 'Autodesk Maya, Substance 3D Painter, UVLayout, V-Ray, Unreal Engine',
+      projectOverview: `Originally commissioned by a private client who owned and raced the vehicle, the Ford '34 Legend Car project began with the reconstruction and redesign of an existing coupe into a sedan configuration, using 3D scan data as the foundation.
+
+The initial work focused on accurately interpreting the scanned geometry, preserving the vehicle's proportions and mechanical characteristics while developing the requested bodywork modifications for manufacturing purposes.
+
+Following the successful completion of the client commission, the project was independently expanded into a comprehensive, game-ready vehicle asset, combining detailed automotive modeling, modular construction and physically based materials.`,
+      production: `The development involved reconstructing and refining the original scanned geometry, creating the sedan bodywork and preparing the model for its intended manufacturing application.
+
+The subsequent independent development introduced additional vehicle components, a modular coupe configuration, detailed mechanical elements and optimized geometry suitable for real-time applications.
+
+Multiple material variations were created, including clean racing liveries and weathered, rusted finishes, allowing the vehicle to be presented in different visual conditions.
+
+The final asset was developed with game-production requirements in mind, incorporating structured topology, UV mapping, PBR texturing and modular components for greater flexibility across visualization and interactive applications.`,
+      technicalSpecs: {
+        modeling: 'Autodesk Maya · Sub-D · Scan Reconstruction · Hard Surface Modeling',
+        uvMapping: 'UVLayout · Multi-UDIM Workflow',
+        texturing: 'Substance 3D Painter · PBR Materials · Custom Liveries · Weathering & Rust',
+        rendering: 'V-Ray · Automotive Visualization / Unreal Engine Path Tracing',
+        production: 'Modular Vehicle Components · Game-Ready Geometry · Real-Time Asset Preparation',
+      },
+      result: `The finished Ford '34 Legend Car asset combines manufacturing-grade scan reconstruction with complete game-ready production standards. Featuring modular coupe and sedan body configurations, detailed mechanical components, and multi-condition PBR materials ranging from pristine racing liveries to weathered finishes, the vehicle is optimized for real-time engines, cinematics, and interactive digital experiences.`,
+    },
+    {
+      id: 'bmw_m4_gt3',
+      folderPath: '/portfolio/bmw_m4_gt3',
+      src: '/portfolio/bmw_m4_gt3/dusko-avramovski-screenshot-5.jpg',
+      workflowImages: [
+        '/portfolio/bmw_m4_gt3/BMW_1.jpg',
+        '/portfolio/bmw_m4_gt3/bmw2.jpg',
+        '/portfolio/bmw_m4_gt3/bmw3.jpg',
+        '/portfolio/bmw_m4_gt3/dusko-avramovski-screenshot-4.jpg',
+        '/portfolio/bmw_m4_gt3/dusko-avramovski-screenshot-5.jpg',
+        '/portfolio/bmw_m4_gt3/dusko-avramovski-screenshot-6.jpg',
+        '/portfolio/bmw_m4_gt3/dusko-avramovski-screenshot-7.jpg',
+      ],
+      title: 'BMW M4 GT3',
+      shortTitle: 'BMW M4 GT3',
+      category: 'Automotive Design & Visualizations',
+      categorySlug: 'automotive-design-visualizations',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'ferrari_488_evo',
+      folderPath: '/portfolio/ferrari_488_evo',
+      src: '/portfolio/ferrari_488_evo/Ferrari.jpg',
+      workflowImages: [
+        '/portfolio/ferrari_488_evo/Ferrari.jpg',
+        '/portfolio/ferrari_488_evo/ferrarireveal.jpg',
+        '/portfolio/ferrari_488_evo/Frontal_Ferrari.jpg',
+        '/portfolio/ferrari_488_evo/Frontal_Ferrari_clay.jpg',
+        '/portfolio/ferrari_488_evo/AtSpeed.png',
+        '/portfolio/ferrari_488_evo/Side.png',
+        '/portfolio/ferrari_488_evo/Rear.png',
+        '/portfolio/ferrari_488_evo/Number.png',
+        '/portfolio/ferrari_488_evo/Cam4_TheFront_Color.effectsResult.png',
+        '/portfolio/ferrari_488_evo/Cam5_Color.effectsResult.png',
+        '/portfolio/ferrari_488_evo/Cam3_Color.png',
+        '/portfolio/ferrari_488_evo/Cam3_Wireframe.effectsResult.png',
+        '/portfolio/ferrari_488_evo/Cam1_Wireframe.effectsResult.png',
+      ],
+      title: 'Ferrari 488 Challenge EVO | Igor Stefanovski #108',
+      shortTitle: 'Ferrari 488 EVO',
+      subtitle: 'Automotive Visualization | Vehicle Development | Motorsport Livery',
+      productionTitle: 'Production & Development',
+      category: 'Automotive Design & Visualizations',
+      categorySlug: 'automotive-design-visualizations',
+      description: 'Automotive Visualization & Motorsport Livery — An independently developed project inspired by Macedonian racing driver Igor Stefanovski and his Ferrari 488 Challenge EVO for the European Hill Climb Championship.',
+      polyCount: 'High-Fidelity CGI & Racing Spec',
+      textureRes: 'Custom PBR Livery Maps',
+      software: 'Autodesk Maya, V-Ray, Adobe Photoshop, Adobe Illustrator',
+      projectOverview: `An independently developed automotive visualization project inspired by Macedonian racing driver Igor Stefanovski and his Ferrari 488 Challenge EVO, created to celebrate his participation in the European Hill Climb Championship.
+
+The project began as a personal initiative to recreate the vehicle's distinctive racing identity, combining custom 3D modeling, motorsport livery development and photorealistic rendering.
+
+As the real-world racing program evolved and official sponsorship details became available, the project expanded into a more comprehensive visualization featuring updated vehicle details, authentic racing graphics and custom presentation environments.`,
+      production: `The initial development focused on modeling the vehicle's chassis and key aerodynamic components, including the front and rear bumpers, diffusers and rear wing. These elements provided the foundation for developing and testing the racing livery.
+
+Further work involved refining the vehicle's mechanical and cockpit details, with particular attention to the visual accuracy of its racing configuration.
+
+To complete the visualization, an existing Kunos Ferrari 488 EVO 3D model, provided by a fellow automotive enthusiast, was incorporated as a reference and production asset for elements not independently modeled.
+
+The project also included the creation of the custom racing livery, incorporating the vehicle's distinctive Macedonian visual identity and sponsor graphics as they became publicly established.
+
+Beyond the vehicle itself, dedicated studio and warehouse presentation environments were developed, including lighting equipment, fabric elements, racing accessories and cinematic compositions.
+
+The final presentation combines detailed vehicle modeling, livery development, material work, lighting and automotive CGI.`,
+      technicalSpecs: {
+        modelingTitle: '3D Modeling',
+        modeling: 'Automotive Hard Surface · Aerodynamic Components · Vehicle Detailing',
+        liveryTitle: 'Livery Development',
+        livery: 'Motorsport Graphics · Sponsor Placement · Custom Racing Identity',
+        texturingTitle: 'Materials & Texturing',
+        texturing: 'PBR Materials · Automotive Paint · Surface Detailing',
+        renderingTitle: 'Visualization',
+        rendering: 'Studio Rendering · Lighting · Automotive CGI · Scene Composition',
+        productionTitle: 'Production',
+        production: 'Autodesk Maya · V-Ray · Adobe Photoshop · Adobe Illustrator',
+      },
+      result: '',
+    },
+    {
+      id: 'porsche_962',
+      folderPath: '/portfolio/porsche_962_kremer_racing',
+      src: '/portfolio/porsche_962_kremer_racing/cockpit.png',
+      workflowImages: [
+        '/portfolio/porsche_962_kremer_racing/cockpit.png',
+        '/portfolio/porsche_962_kremer_racing/Frontal_View_Cockpit.png',
+        '/portfolio/porsche_962_kremer_racing/cockpit_view_AO-2.png',
+        '/portfolio/porsche_962_kremer_racing/Frontal_Cabin_AO-2.png',
+        '/portfolio/porsche_962_kremer_racing/SteeringWheel_01_wireframe.jpg',
+        '/portfolio/porsche_962_kremer_racing/gearshaft.png',
+        '/portfolio/porsche_962_kremer_racing/gearshaft.jpg',
+        '/portfolio/porsche_962_kremer_racing/fire_extinguisher.png',
+        '/portfolio/porsche_962_kremer_racing/frontend.0006.png',
+        '/portfolio/porsche_962_kremer_racing/turntable.00310.png',
+        '/portfolio/porsche_962_kremer_racing/clay.00293.png',
+        '/portfolio/porsche_962_kremer_racing/clay.00444.png',
+        '/portfolio/porsche_962_kremer_racing/BaseColor_Wheel.jpg',
+        '/portfolio/porsche_962_kremer_racing/brakedisc.jpg',
+        '/portfolio/porsche_962_kremer_racing/brakedisc_flat_mix.jpg',
+        '/portfolio/porsche_962_kremer_racing/Caliper_02.jpg',
+        '/portfolio/porsche_962_kremer_racing/Caliper_Vray_Exploded.jpg',
+        '/portfolio/porsche_962_kremer_racing/Caliper_wireframe_2.jpg',
+        '/portfolio/porsche_962_kremer_racing/Screenshot 2026-10-29 130906.png',
+      ],
+      title: 'Porsche 962 Kremer Racing',
+      shortTitle: 'Porsche 962 Kremer Racing',
       category: 'Automotive Design & Visualizations',
       categorySlug: 'automotive-design-visualizations',
       description: '',
@@ -223,6 +399,233 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
         '/portfolio/project_1/4.jpg',
       ],
       title: 'Project 1',
+      shortTitle: 'Project 1',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_2',
+      folderPath: '/portfolio/post_2',
+      src: '/portfolio/post_2/1_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_2/1_cleaned.png',
+        '/portfolio/post_2/2_cleaned.png',
+        '/portfolio/post_2/3_cleaned.png',
+        '/portfolio/post_2/4_cleaned.png',
+      ],
+      title: 'Project 2',
+      shortTitle: 'Project 2',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_3',
+      folderPath: '/portfolio/post_3',
+      src: '/portfolio/post_3/1_2_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_3/1_2_cleaned.png',
+        '/portfolio/post_3/2_2_cleaned.png',
+        '/portfolio/post_3/3_cleaned.png',
+        '/portfolio/post_3/4_cleaned.png',
+        '/portfolio/post_3/5_cleaned.png',
+        '/portfolio/post_3/6_cleaned.png',
+      ],
+      title: 'Project 3',
+      shortTitle: 'Project 3',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_4',
+      folderPath: '/portfolio/post_4',
+      src: '/portfolio/post_4/zafir1_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_4/zafir1_cleaned.png',
+        '/portfolio/post_4/zafir2_cleaned.png',
+        '/portfolio/post_4/zafir3_cleaned.png',
+        '/portfolio/post_4/zafir4_cleaned.png',
+        '/portfolio/post_4/5_cleaned.jpg',
+      ],
+      title: 'Project 4',
+      shortTitle: 'Project 4',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_5',
+      folderPath: '/portfolio/post_5',
+      src: '/portfolio/post_5/1_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_5/1_cleaned.png',
+        '/portfolio/post_5/22_cleaned.png',
+        '/portfolio/post_5/tehnicki_cleaned.png',
+      ],
+      title: 'Project 5',
+      shortTitle: 'Project 5',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_6',
+      folderPath: '/portfolio/post_6',
+      src: '/portfolio/post_6/1.png',
+      workflowImages: [
+        '/portfolio/post_6/1.png',
+        '/portfolio/post_6/2.png',
+      ],
+      title: 'Project 6',
+      shortTitle: 'Project 6',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_7',
+      folderPath: '/portfolio/post_7',
+      src: '/portfolio/post_7/1_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_7/1_cleaned.png',
+        '/portfolio/post_7/2_cleaned.png',
+        '/portfolio/post_7/3_cleaned.png',
+        '/portfolio/post_7/4_cleaned.png',
+        '/portfolio/post_7/5_cleaned.png',
+      ],
+      title: 'Project 7',
+      shortTitle: 'Project 7',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_8',
+      folderPath: '/portfolio/post_8',
+      src: '/portfolio/post_8/1_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_8/1_cleaned.png',
+        '/portfolio/post_8/2_cleaned.png',
+        '/portfolio/post_8/3_cleaned.png',
+        '/portfolio/post_8/4_cleaned.png',
+        '/portfolio/post_8/5_cleaned.png',
+      ],
+      title: 'Project 8',
+      shortTitle: 'Project 8',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: '',
+      polyCount: '',
+      textureRes: '',
+      software: '',
+      projectOverview: '',
+      production: '',
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: '',
+    },
+    {
+      id: 'project_9',
+      folderPath: '/portfolio/post_9',
+      src: '/portfolio/post_9/1_cleaned.png',
+      workflowImages: [
+        '/portfolio/post_9/1_cleaned.png',
+        '/portfolio/post_9/2_cleaned.jpg',
+        '/portfolio/post_9/3_cleaned.jpg',
+        '/portfolio/post_9/4_cleaned.png',
+      ],
+      title: 'Project 9',
+      shortTitle: 'Project 9',
       category: 'Architecture & Digital Environments',
       categorySlug: 'architecture-environments',
       description: '',
