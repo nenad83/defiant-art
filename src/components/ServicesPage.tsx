@@ -69,7 +69,7 @@ export default function ServicesPage() {
             preload="auto"
             className={styles.heroVideo}
           >
-            <source src="/videos/FrontEndTurn.webm" type="video/webm" />
+            <source src="/videos/ServicesMainPageVideo_LOOP.webm" type="video/webm" />
           </video>
           <div className={styles.heroOverlay} />
         </div>

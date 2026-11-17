@@ -1,5 +1,5 @@
 .tickerSection {
-  padding: 4rem 0;
+  padding: 5rem 0 5.5rem 0;
   background-color: var(--color-bg);
   border-top: 1px solid rgba(255, 255, 255, 0.03);
   overflow: hidden;
@@ -13,14 +13,12 @@
 }
 
 .title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--color-text-muted);
+  font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+  font-weight: 800;
+  color: #ffffff;
   text-align: center;
-  margin-bottom: 2.5rem;
-  opacity: 0.8;
+  letter-spacing: -0.02em;
+  margin-bottom: 3.5rem;
 }
 
 /* Marquee viewport container */
@@ -38,7 +36,7 @@
   content: '';
   position: absolute;
   top: 0;
-  width: 15%;
+  width: 12%;
   height: 100%;
   z-index: 5;
   pointer-events: none;
@@ -54,13 +52,14 @@
   background: linear-gradient(to left, var(--color-bg) 0%, transparent 100%);
 }
 
-/* Scrolling track containing the logo track duplicate */
+/* Scrolling track containing the experience items */
 .track {
   display: flex;
   width: max-content;
-  animation: scroll 30s linear infinite;
-  gap: 4rem;
-  padding-right: 4rem;
+  animation: scroll 42s linear infinite;
+  gap: 5.5rem;
+  padding-right: 5.5rem;
+  will-change: transform;
 }
 
 /* Pause scroll animation when user hovers */
@@ -68,27 +67,51 @@
   animation-play-state: paused;
 }
 
-.logoItem {
+.experienceItem {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  height: 48px;
-  width: 180px;
-  opacity: 0.4;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  color: #fff;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  cursor: default;
+  user-select: none;
 }
 
-.logoItem:hover {
-  opacity: 0.95;
-  transform: scale(1.05);
+.experienceItem:hover {
+  transform: translateY(-2px);
 }
 
-.logoImg {
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  filter: brightness(0) invert(1); /* Forces logos to be white */
+.itemTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-bottom: 0.35rem;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.experienceItem:hover .itemTitle {
+  color: var(--color-primary);
+}
+
+.itemRole {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.82);
+  line-height: 1.35;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+}
+
+.itemCredit {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 /* Infinite loop scrolling animation keyframes */
@@ -98,5 +121,39 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .tickerSection {
+    padding: 3.5rem 0 4rem 0;
+  }
+
+  .title {
+    margin-bottom: 2.25rem;
+  }
+
+  .track {
+    gap: 3.5rem;
+    padding-right: 3.5rem;
+    animation-duration: 32s;
+  }
+
+  .itemTitle {
+    font-size: 1rem;
+  }
+
+  .itemRole {
+    font-size: 0.8125rem;
+  }
+
+  .itemCredit {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
   }
 }
