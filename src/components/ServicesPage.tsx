@@ -8,6 +8,8 @@ import ServiceImageSlider from '@/components/ServiceImageSlider';
 import { SERVICES_DATA } from '@/data/servicesData';
 import styles from './ServicesPage.module.css';
 
+const isVideoUrl = (url?: string) => Boolean(url && /\.(webm|mp4|ogg|mov)$/i.test(url));
+
 export default function ServicesPage() {
   // Intersection Observer to trigger the scroll-reveal effect on each service row
   useEffect(() => {
@@ -157,6 +159,16 @@ export default function ServicesPage() {
                           <ServiceImageSlider
                             images={service.images}
                             alt={service.fullTitle}
+                          />
+                        ) : isVideoUrl(service.video || service.image) ? (
+                          <video
+                            src={service.video || service.image}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            className={styles.cardVideo}
                           />
                         ) : (
                           <Image

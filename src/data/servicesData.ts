@@ -9,6 +9,7 @@ export interface ServiceItem {
   features?: string[];
   image: string;
   images?: string[];
+  video?: string;
   accentColor: string;
   accentGlow: string;
   href: string;
@@ -224,9 +225,10 @@ export const SERVICES_DATA: ServiceItem[] = [
       'World Building',
       'Production Documentation',
     ],
-    image: '/services/AO.png',
+    video: '/services/characters/Characters_Envi_WorldBuilding.webm',
+    image: '/services/characters/Characters_Envi_WorldBuilding.webm',
     images: [
-      '/services/AO.png',
+      '/services/characters/Characters_Envi_WorldBuilding.webm',
     ],
     accentColor: '#eab308',
     accentGlow: 'rgba(234, 179, 8, 0.35)',
