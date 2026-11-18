@@ -13,6 +13,9 @@ interface HoneycombCanvasProps {
   headerOffset?: number; // optional manual override for header bottom position
   maskColor?: string; // rgb values for background color to reveal (default '11, 17, 32' for #0b1120)
   maskOpacity?: number; // opacity of the background mask (default 1.0 for solid cut-through)
+  borderOpacity?: number; // multiplier for neon border outline and glow opacity (default 1.0)
+  revealOpacity?: number; // multiplier for wireframe/reveal image opacity (default 1.0)
+  opacity?: number; // overall canvas opacity (default 1.0)
   revealImage?: string; // optional wireframe/secondary image to reveal inside the hexes
   fadeOutSpeed?: number; // speed of fade-out trail decay
   fadeInSpeed?: number; // speed of fade-in reaction
@@ -58,6 +61,9 @@ export default function HoneycombCanvas({
   headerOffset,
   maskColor = '11, 17, 32',
   maskOpacity = 1.0,
+  borderOpacity = 1.0,
+  revealOpacity = 1.0,
+  opacity = 1.0,
   revealImage,
   fadeOutSpeed = 0.068,
   fadeInSpeed = 0.24,
@@ -343,27 +349,30 @@ export default function HoneycombCanvas({
             ctx.save();
 
             // 1. Draw glowing neon border outline first (with outer neon glow)
-            ctx.shadowColor = `rgba(${activeColor}, ${currentOpacity * 0.95})`;
-            ctx.shadowBlur = 10 * currentOpacity;
-            ctx.strokeStyle = `rgba(${activeColor}, ${currentOpacity * 0.9})`;
+            const bAlpha = currentOpacity * 0.9 * borderOpacity;
+            ctx.shadowColor = `rgba(${activeColor}, ${currentOpacity * 0.95 * borderOpacity})`;
+            ctx.shadowBlur = 10 * currentOpacity * borderOpacity;
+            ctx.strokeStyle = `rgba(${activeColor}, ${bAlpha})`;
             ctx.lineWidth = 1.5;
             drawHexagon(ctx, cx, cy, drawRadius);
             ctx.stroke();
 
-            // 2. Fill the interior with page background color (#0b1120)
-            const solidOpacity = Math.min(1, currentOpacity * 1.25);
-            ctx.shadowBlur = 0;
-            ctx.fillStyle = `rgba(${maskColor}, ${solidOpacity * maskOpacity})`;
-            drawHexagon(ctx, cx, cy, drawRadius - 0.75);
-            ctx.fill();
+            // 2. Fill the interior with page background color (#0b1120) if maskOpacity > 0
+            const solidOpacity = Math.min(1, currentOpacity * 1.25) * maskOpacity;
+            if (solidOpacity > 0) {
+              ctx.shadowBlur = 0;
+              ctx.fillStyle = `rgba(${maskColor}, ${solidOpacity})`;
+              drawHexagon(ctx, cx, cy, drawRadius - 0.75);
+              ctx.fill();
+            }
 
             // 3. If a wireframe/reveal image is loaded, render it inside the hexagon
-            if (revealImg && coverDims) {
+            if (revealImg && coverDims && revealOpacity > 0) {
               ctx.save();
               drawHexagon(ctx, cx, cy, drawRadius - 0.75);
               ctx.clip();
 
-              const revealAlpha = Math.min(1, currentOpacity * 1.25);
+              const revealAlpha = Math.min(1, currentOpacity * 1.25) * revealOpacity;
               ctx.globalAlpha = revealAlpha;
               ctx.drawImage(
                 revealImg,
@@ -400,7 +409,7 @@ export default function HoneycombCanvas({
       parent.removeEventListener('mouseleave', onMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [activeColor, gridColor, hoverRadius, radius, excludeHeader, headerOffset, maskColor, maskOpacity]);
+  }, [activeColor, gridColor, hoverRadius, radius, excludeHeader, headerOffset, maskColor, maskOpacity, borderOpacity, revealOpacity]);
 
   return (
     <canvas
@@ -414,6 +423,7 @@ export default function HoneycombCanvas({
         height: '100%',
         pointerEvents: 'none',
         zIndex: zIndex,
+        opacity: opacity,
       }}
     />
   );

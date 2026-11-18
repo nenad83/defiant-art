@@ -95,7 +95,8 @@ export default function Hero() {
         fadeInSpeed={0.24}
         gridColor="rgba(255, 255, 255, 0.05)"
         maskColor="11, 17, 32"
-        maskOpacity={1.0}
+        maskOpacity={0}
+        revealOpacity={0.4}
         revealImage={SLIDES[currentSlide]?.wireframe}
       />
       {/* Background Image Container */}
