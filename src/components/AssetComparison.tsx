@@ -114,58 +114,6 @@ function ComparisonCard({ title, clay, final }: CardProps) {
           </span>
         </div> */}
       </div>
-
-      {/* Controls Container within Card */}
-      <div className={styles.cardControls}>
-        {/* Range Slider Control */}
-        {/* <div className={styles.sliderWrapper}>
-          <div
-            className={styles.sliderTrackHighlight}
-            style={{ width: `${sliderValue}%` }}
-          />
-          <input
-            type="range"
-            min="0"
-            max="100"
-            value={sliderValue}
-            onChange={(e) => setSliderValue(Number(e.target.value))}
-            className={styles.rangeInput}
-            aria-label={`Comparison Slider for ${title}`}
-          />
-        </div> */}
-
-        {/* Slider Labels under Track */}
-        <div className={styles.sliderLabels}>
-          <span className={`${styles.sliderLabelText} ${sliderValue >= 50 ? styles.activeLabelText : ''}`}>
-            Final Render ({sliderValue}%)
-          </span>
-          <span className={`${styles.sliderLabelText} ${sliderValue <= 50 ? styles.activeLabelText : ''}`}>
-            Custom ({100 - sliderValue}%)
-          </span>
-        </div>
-
-        {/* Snap Preset Buttons */}
-        {/* <div className={styles.buttonGroup}>
-          <button
-            onClick={() => setSliderValue(100)}
-            className={`${styles.snapButton} ${sliderValue === 100 ? styles.activeButton : ''}`}
-          >
-            Full Final
-          </button>
-          <button
-            onClick={() => setSliderValue(50)}
-            className={`${styles.snapButton} ${sliderValue === 50 ? styles.activeButton : ''}`}
-          >
-            Center
-          </button>
-          <button
-            onClick={() => setSliderValue(0)}
-            className={`${styles.snapButton} ${sliderValue === 0 ? styles.activeButton : ''}`}
-          >
-            Custom
-          </button>
-        </div> */}
-      </div>
     </div>
   );
 }
