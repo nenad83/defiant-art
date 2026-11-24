@@ -1,58 +1,54 @@
 export interface Testimonial {
   id: string;
   author: string;
-  role: string;
-  company: string;
-  project: string;
+  role?: string;
+  company?: string;
+  project?: string;
   quote: string;
   rating: number;
   verified: boolean;
-  source: 'Upwork' | 'Studio Client' | 'Direct Partner';
+  source: 'Upwork';
   accentColor?: string;
-  initials?: string;
 }
 
 export const TESTIMONIALS: Testimonial[] = [
   {
-    id: 'apex-studios',
-    author: 'Marcus Vance',
-    role: 'Art Director',
-    company: 'Apex Studios',
-    project: 'Next-Gen Automotive Showcase',
+    id: 'ben-sack',
+    author: 'Ben Sack',
+    role: 'Client',
+    company: 'Upwork',
+    project: 'Photogrammetry 3D House Model (188 Photos)',
     quote:
-      'Defiant Art brought an obsessive level of detail to our hero vehicle assets. Topology was immaculately clean, shaders were dialed in on first pass, and they seamlessly met our tight Unreal Engine 5 production timeline. Simply world-class craft.',
+      'Did an excellent job creating a detailed 3D model of my house from photogrammetry images. Despite the challenging nature of modeling the backyard area from limited reference photos.\n\nThe communication throughout the project was excellent, kept me updated on progress and delivered all files organized and on time via Google Drive. The quality of the work exceeded my expectations and I appreciate how well he was able to interpret and model complex architectural features with the materials provided.\n\nProfessional, skilled, and a pleasure to work with.',
     rating: 5,
     verified: true,
-    source: 'Studio Client',
+    source: 'Upwork',
     accentColor: '#00d2ff',
-    initials: 'MV',
   },
   {
-    id: 'nexus-interactive',
-    author: 'Elena Rostova',
-    role: 'Lead Technical Artist',
-    company: 'Nexus Interactive',
-    project: 'Sci-Fi Hard Surface & Environment Pack',
+    id: 'omnia-architectural',
+    author: 'Ethan Demir',
+    role: 'Managing Partner',
+    company: 'OMNIA Architectural Inc.',
+    project: '3D Modeling & Photorealistic Rendering',
     quote:
-      'Finding an outsourcing team that actually understands poly budgets, draw calls, and PBR accuracy is rare. Defiant Art delivered production-ready assets that needed zero rework. Their technical discipline is unmatched.',
+      'Delivered several 3D modeling and photorealistic rendering projects for us, and the work was consistently excellent.\n\nFast, detail oriented and easy to work with.',
     rating: 5,
     verified: true,
     source: 'Upwork',
     accentColor: '#a855f7',
-    initials: 'ER',
   },
   {
-    id: 'titan-engine',
-    author: 'David Chen',
-    role: 'Creative Director',
-    company: 'Titan Engine',
-    project: 'Industrial Machinery & Digital Twin',
+    id: 'ovrlay',
+    author: 'Florian Batline-Staber',
+    role: 'Co-Founder Obspheria.ai & Managing Director',
+    company: 'OVRLAY',
+    project: 'Vehicle Digital Twins Production',
     quote:
-      'From CAD references to photorealistic real-time renders, the transition was flawless. Communication was transparent every step of the way with clear milestone updates. They have become our go-to external art team.',
+      'Supported us with great passion and precision in the creation of digital twins vehicles.\n\nStands out for professional communication, reliability, and high level of expertise in 3D modeling and texturing.',
     rating: 5,
     verified: true,
-    source: 'Direct Partner',
+    source: 'Upwork',
     accentColor: '#10b981',
-    initials: 'DC',
   },
 ];

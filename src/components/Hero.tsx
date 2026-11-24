@@ -9,30 +9,44 @@ interface Slide {
   wireframe?: string; // Path to wireframe image (revealed through honeycomb cells when provided)
   title: string;
   subtitle: string;
-  tagline: string;
+  tagline?: string;
 }
 
 const SLIDES: Slide[] = [
   {
-    bg: '/images/Frontal_Ferrari.jpg',
-    wireframe: '/images/Frontal_Ferrari_clay.jpg',
+    bg: '/carousel/Frontal_Ferrari.jpg',
+    wireframe: '/carousel/Frontal_Ferrari_clay.jpg',
     title: 'Defiant Art',
     subtitle: 'Defiant Art - Where art defies limits.',
-    tagline: 'Premium Outsourcing Studio',
+    // tagline: 'Premium Outsourcing Studio',
   },
   {
-    bg: '/images/ferrari_ontop.jpg',
-    wireframe: '/images/ferrarireveal.jpg',
-    title: 'Hard Surface & Vehicles',
-    subtitle: 'Engineered AAA game-ready vehicles and intricate hard surface assets, driven by an uncompromising passion for life-like detail and technical excellence.',
-    tagline: 'AAA Production Ready Assets',
+    bg: '/carousel/ferrari_ontop.jpg',
+    wireframe: '/carousel/ferrarireveal.jpg',
+    title: 'Automotive Design & Visualizations',
+    subtitle: 'From original concepts to faithful digital replicas',
+    // tagline: 'AAA Production Ready Assets',
   },
   {
-    bg: '/images/Porsche962C_Takefuji_VRAY_Frontal_Color.png',
-    wireframe: '/images/Porsche962C_Takefuji_VRAY_Frontal_Wireframe.png',
-    title: 'Real-Time Environments',
-    subtitle: 'Where boundless digital worlds come alive in real time.',
-    tagline: 'Next-Gen Engine Integration',
+    bg: '/carousel/Porsche962C_Takefuji_VRAY_Frontal_Color.png',
+    wireframe: '/carousel/Porsche962C_Takefuji_VRAY_Frontal_Wireframe.png',
+    title: 'Games, Worlds, Characters & Assets',
+    subtitle: 'Game concepts, production assets and the groundwork for a convincing pitch',
+    // tagline: 'Next-Gen Engine Integration',
+  },
+  {
+    bg: '/carousel/Environment_Color.jpg',
+    wireframe: '/carousel/Environment_Clay.jpg',
+    title: 'Product, Hard Surface & Industrial Design',
+    subtitle: 'Product visuals that communicate detail, function and identity',
+    // tagline: 'Next-Gen Engine Integration',
+  },
+  {
+    bg: '/carousel/Environment_Color.jpg',
+    wireframe: '/carousel/Environment_Clay.jpg',
+    title: 'Architecture & Digital Environments',
+    subtitle: 'From blueprint to visualization to manufactured reality',
+    // tagline: 'Next-Gen Engine Integration',
   },
 ];
 
@@ -119,7 +133,7 @@ export default function Hero() {
             >
               <h1 className={styles.title}>{slide.title}</h1>
               <p className={styles.subtitle}>{slide.subtitle}</p>
-              <p className={styles.tagline}>{slide.tagline}</p>
+              {slide.tagline && <p className={styles.tagline}>{slide.tagline}</p>}
 
               <a href="#about" className={styles.cta}>
                 See our work

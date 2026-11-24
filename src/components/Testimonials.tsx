@@ -95,49 +95,38 @@ export default function Testimonials({
                 </div>
 
                 {/* Project Tag */}
-                <div className={styles.projectTag}>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className={styles.projectIcon}
-                  >
-                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                    <polyline points="2 17 12 22 22 17" />
-                    <polyline points="2 12 12 17 22 12" />
-                  </svg>
-                  <span>{item.project}</span>
-                </div>
+                {item.project && (
+                  <div className={styles.projectTag}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={styles.projectIcon}
+                    >
+                      <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                      <polyline points="2 17 12 22 22 17" />
+                      <polyline points="2 12 12 17 22 12" />
+                    </svg>
+                    <span>{item.project}</span>
+                  </div>
+                )}
 
                 {/* Quote Text */}
                 <div className={styles.quoteWrapper}>
                   <span className={styles.quoteMark} aria-hidden="true">&ldquo;</span>
-                  <p className={styles.quoteText}>&ldquo;{item.quote}&rdquo;</p>
+                  <p className={styles.quoteText}>{item.quote}</p>
                 </div>
               </div>
 
               {/* Author & Studio Info */}
               <div className={styles.authorRow}>
-                <div
-                  className={styles.avatar}
-                  style={{
-                    borderColor: item.accentColor
-                      ? `${item.accentColor}66`
-                      : 'rgba(255, 255, 255, 0.15)',
-                    color: item.accentColor || '#fff',
-                  }}
-                >
-                  {item.initials || item.author.slice(0, 2).toUpperCase()}
-                </div>
-
                 <div className={styles.authorMeta}>
                   <span className={styles.authorName}>{item.author}</span>
-                  <span className={styles.authorRole}>
-                    {item.role} &bull; <strong className={styles.authorCompany}>{item.company}</strong>
-                  </span>
+                  {item.role && <span className={styles.authorRole}>{item.role}</span>}
+                  {item.company && <span className={styles.authorCompany}>{item.company}</span>}
                 </div>
               </div>
             </div>
