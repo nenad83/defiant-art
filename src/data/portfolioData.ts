@@ -329,6 +329,63 @@ The final presentation combines detailed vehicle modeling, livery development, m
       result: '',
     },
     {
+      id: 'racing_seat',
+      folderPath: '/portfolio/racing_seat',
+      src: '/portfolio/racing_seat/1_dushko-avramovski-schumacher-frontal.jpg',
+      workflowImages: [
+        '/portfolio/racing_seat/1_dushko-avramovski-schumacher-frontal.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-above-vettel-senna.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-alltogether-color.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-blackchair-rollcage.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-bottom-frameedited.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-bucklecloseup-updated.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-bucklecloseup-updatedwireframe.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-exploded-buckledevice.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-explodedview-persp.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-four-together.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-frombehind.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-frombehindhalfwireframefull.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-frontal-underneathcamera.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-frontalright-black-red.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-frontalright-schumacher.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-omp-and-sparco.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-senna-schumacher-frontal-fog.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-senna-schumi-fog.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-threespecs-side.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-twocarbondesigns-01.jpg',
+        '/portfolio/racing_seat/dushko-avramovski-twocarbondesigns-02.jpg',
+      ],
+      title: 'Motorsport Racing Seats',
+      shortTitle: 'Motorsport Racing Seats',
+      // subtitle: 'Industrial Design & Automotive Visualization',
+      productionTitle: 'Production Asset',
+      category: 'Industrial Design & Automotive Visualization',
+      categorySlug: 'automotive-design-visualizations',
+      description: 'Development of three distinct motorsport racing seat configurations, originally designed for 3D printing and physical manufacturing, expanded into high-end automotive visualization featuring detailed safety harnesses, buckle assemblies, and realistic upholstery materials.',
+      polyCount: 'Hard Surface & 3D Printable',
+      textureRes: 'PBR Fabric & Surface Shaders',
+      software: 'Autodesk Maya, V-Ray Next, Unreal Engine',
+      projectOverview: `Development of three distinct motorsport racing seat configurations, originally designed for 3D printing and physical manufacturing.
+
+The project expanded beyond its initial manufacturing requirements into high-end automotive visualization, featuring fully equipped racing seats with detailed safety harnesses, buckle assemblies and realistic upholstery materials inspired by motorsport.`,
+      production: `The production began with the development of three racing seat specifications, focusing on geometry precision and preparation for physical manufacturing and 3D printing.
+
+The models were subsequently developed into high-fidelity visualization assets, incorporating detailed stitching, seatbelts, buckle mechanisms and surface treatments using suede, twill and leather materials.
+
+Custom compositions, lighting setups and material development were created using V-Ray Next for Autodesk Maya. The assets were also brought into Unreal Engine, where immersive environments and cinematic presentations were developed to showcase the designs in different visual contexts.`,
+      technicalSpecs: {
+        modeling: 'Autodesk Maya · Hard Surface Modeling · Detailed Product Geometry',
+        texturingTitle: 'Materials',
+        texturing: 'Suede · Twill · Leather · Fabric & Surface Development',
+        rendering: 'V-Ray Next · Unreal Engine · Photorealistic Visualization · Cinematic Lighting',
+        productionTitle: 'Manufacturing Preparation',
+        production: '3D Printable Geometry · Prototype Development · Manufacturing-Oriented Modeling',
+      },
+      result: `The final project combines manufacturing-oriented design with high-end automotive visualization, bridging the gap between physical product development and digital presentation.
+
+Three distinct racing seat configurations were developed for physical production and further refined into detailed visualization assets suitable for product presentations, marketing materials and cinematic environments.`,
+    },
+    {
       id: 'belt_squat',
       folderPath: '/portfolio/Belt_Squat',
       src: '/portfolio/Belt_Squat/beltsquat_frontal_hero.png',
