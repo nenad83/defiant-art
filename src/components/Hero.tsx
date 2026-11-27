@@ -21,8 +21,8 @@ const SLIDES: Slide[] = [
     // tagline: 'Premium Outsourcing Studio',
   },
   {
-    bg: '/carousel/ferrari_ontop.jpg',
-    wireframe: '/carousel/ferrarireveal.jpg',
+    bg: '/carousel/slika_01.jpg',
+    wireframe: '/carousel/slika_02.jpg',
     title: 'Product, Hard Surface & Industrial Design',
     subtitle: 'Product visuals that communicate detail, function and identity',
     // tagline: 'AAA Production Ready Assets',

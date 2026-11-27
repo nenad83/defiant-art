@@ -72,7 +72,7 @@ function PortfolioPageContent() {
 
       {/* Full Portfolio Gallery */}
       <PortfolioGallery
-        itemCount={24}
+        itemCount={36}
         showHeader={false}
         activeCategory={activeCategorySlug}
         onCategoryChange={handleCategoryChange}
