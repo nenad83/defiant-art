@@ -4,7 +4,26 @@ import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from './PortfolioGallery.module.css';
-import { PORTFOLIO_ITEMS, PORTFOLIO_CATEGORIES, getCategoryBySlug } from '@/data/portfolioData';
+import { PORTFOLIO_ITEMS, PORTFOLIO_CATEGORIES, getCategoryBySlug, PortfolioItem } from '@/data/portfolioData';
+
+const isVideoUrl = (url?: string) => Boolean(url && /\.(webm|mp4|ogg|mov)$/i.test(url));
+
+const itemMatchesCategory = (item: PortfolioItem, targetSlug: string) => {
+  if (item.categorySlugs && item.categorySlugs.includes(targetSlug)) {
+    return true;
+  }
+  if (item.categorySlug === targetSlug) {
+    return true;
+  }
+  if (
+    targetSlug === 'automotive-design-visualizations' &&
+    (item.categorySlug === 'vehicles-hard-surface' ||
+      (item.categorySlugs && item.categorySlugs.includes('vehicles-hard-surface')))
+  ) {
+    return true;
+  }
+  return false;
+};
 
 interface PortfolioGalleryProps {
   /** Number of items to display (default: 8 for home, 12 for portfolio page) */
@@ -62,16 +81,7 @@ function PortfolioGalleryInner({
     if (activeCategory === 'all') {
       return PORTFOLIO_ITEMS.slice(0, itemCount);
     }
-    return PORTFOLIO_ITEMS.filter((item) => {
-      if (item.categorySlug === activeCategory) return true;
-      if (
-        activeCategory === 'automotive-design-visualizations' &&
-        (item.categorySlug === 'vehicles-hard-surface' || item.categorySlug === 'automotive-design-visualizations')
-      ) {
-        return true;
-      }
-      return false;
-    });
+    return PORTFOLIO_ITEMS.filter((item) => itemMatchesCategory(item, activeCategory));
   }, [activeCategory, itemCount]);
 
   return (
@@ -96,13 +106,7 @@ function PortfolioGalleryInner({
             const count =
               cat.slug === 'all'
                 ? PORTFOLIO_ITEMS.length
-                : PORTFOLIO_ITEMS.filter(
-                    (item) =>
-                      item.categorySlug === cat.slug ||
-                      (cat.slug === 'automotive-design-visualizations' &&
-                        (item.categorySlug === 'vehicles-hard-surface' ||
-                          item.categorySlug === 'automotive-design-visualizations'))
-                  ).length;
+                : PORTFOLIO_ITEMS.filter((item) => itemMatchesCategory(item, cat.slug)).length;
 
             const isActive = activeCategory === cat.slug;
 
@@ -136,9 +140,20 @@ function PortfolioGalleryInner({
                 className={styles.folderCard}
                 aria-label={`View ${item.title} Workflow`}
               >
-                {/* Image Layer */}
+                {/* Image / Video Layer */}
                 <div className={styles.imageContainer}>
-                  <img src={item.src} alt={item.title} />
+                  {isVideoUrl(item.src) ? (
+                    <video
+                      src={item.src}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img src={item.src} alt={item.title} />
+                  )}
                 </div>
 
                 {/* Gradient overlay (blends from left) */}

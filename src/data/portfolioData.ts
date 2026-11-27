@@ -81,6 +81,7 @@ export interface PortfolioItem {
   productionTitle?: string;
   category: string;
   categorySlug: string;
+  categorySlugs?: string[];
   description: string;
   polyCount: string;
   textureRes: string;
@@ -90,6 +91,7 @@ export interface PortfolioItem {
   imageCount?: number;
   projectOverview: string;
   production: string;
+  projectScope?: string[];
   technicalSpecs: TechnicalSpecs;
   result: string;
 }
@@ -99,8 +101,10 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
   workflowImages?: string[];
   projectOverview?: string;
   production?: string;
+  projectScope?: string[];
   technicalSpecs?: TechnicalSpecs;
   result?: string;
+  categorySlugs?: string[];
 })[] = [
     {
       id: 'porsche',
@@ -361,6 +365,7 @@ The final presentation combines detailed vehicle modeling, livery development, m
       productionTitle: 'Production Asset',
       category: 'Industrial Design & Automotive Visualization',
       categorySlug: 'automotive-design-visualizations',
+      categorySlugs: ['automotive-design-visualizations', 'games-worlds'],
       description: 'Development of three distinct motorsport racing seat configurations, originally designed for 3D printing and physical manufacturing, expanded into high-end automotive visualization featuring detailed safety harnesses, buckle assemblies, and realistic upholstery materials.',
       polyCount: 'Hard Surface & 3D Printable',
       textureRes: 'PBR Fabric & Surface Shaders',
@@ -551,6 +556,56 @@ Three distinct racing seat configurations were developed for physical production
         optimization: '',
       },
       result: '',
+    },
+    {
+      id: 'the_horizon_residence',
+      folderPath: '/portfolio/digital_exterior',
+      src: '/portfolio/digital_exterior/Vid 01.mp4',
+      workflowImages: [
+        '/portfolio/digital_exterior/Vid 01.mp4',
+        '/portfolio/digital_exterior/Vid 02.mp4',
+        '/portfolio/digital_exterior/Vid 03.mp4',
+        '/portfolio/digital_exterior/Vid 04.mp4',
+        '/portfolio/digital_exterior/Vid 05.mp4',
+        '/portfolio/digital_exterior/Vid 06.mp4',
+        '/portfolio/digital_exterior/Vid 07.mp4',
+        '/portfolio/digital_exterior/Vid 08.mp4',
+      ],
+      title: 'The Horizon Residence',
+      shortTitle: 'The Horizon Residence',
+      category: 'Architecture & Digital Environments',
+      categorySlug: 'architecture-environments',
+      description: 'A high-end architectural visualization of a contemporary residential property, exploring the relationship between minimalist architecture, natural surroundings and modern interior living spaces.',
+      polyCount: 'Real-Time Digital Environment',
+      textureRes: 'PBR Architectural Materials',
+      software: 'Unreal Engine, Twinmotion',
+      projectOverview: `A high-end architectural visualization of a contemporary residential property, exploring the relationship between minimalist architecture, natural surroundings and modern interior living spaces.
+
+The project focused on translating architectural design into a visually compelling digital experience through realistic materials, natural lighting and cinematic presentation.`,
+      production: `The residential property was developed as a comprehensive digital environment, encompassing exterior architecture, interior spaces, landscaping and the surrounding natural environment.
+
+Particular attention was given to architectural proportions, material authenticity, glazing, reflections and the interaction of natural light with interior and exterior surfaces.
+
+Leveraging Unreal Engine and Twinmotion, the production explored multiple architectural perspectives through carefully composed camera sequences, immersive walkthroughs and aerial cinematics.`,
+      projectScope: [
+        'Interior and exterior architectural visualization',
+        'Architectural scene development',
+        'Material and surface development',
+        'Natural lighting and atmospheric composition',
+        'Landscaping and environmental integration',
+        'Cinematic camera animation',
+        'Architectural walkthroughs and aerial sequences',
+        'Real-time rendering and visual presentation',
+      ],
+      technicalSpecs: {
+        modeling: '',
+        texturing: '',
+        rendering: '',
+        optimization: '',
+      },
+      result: `The final production presents a cohesive architectural experience that communicates the property's spatial qualities, material identity and relationship with its surrounding environment.
+
+Through cinematic visualization and real-time rendering technology, the project brings architectural design to life beyond conventional static imagery.`,
     },
     {
       id: 'project_1',
@@ -876,6 +931,8 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = rawItems.map((item) => {
     ? item.result
     : 'AAA quality production asset fully prepared for real-time rendering, interactive simulation, or cinematic presentation.';
 
+  const categorySlugs = item.categorySlugs || [item.categorySlug];
+
   return {
     ...item,
     src,
@@ -884,6 +941,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = rawItems.map((item) => {
     production,
     technicalSpecs,
     result,
+    categorySlugs,
   };
 });
 

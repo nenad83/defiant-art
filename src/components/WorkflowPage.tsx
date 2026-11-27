@@ -86,7 +86,9 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
             <div className={styles.galleryHeader}>
               <h2 className={styles.galleryTitle}>Asset Renders & Breakdown</h2>
               <p className={styles.gallerySubtitle}>
-                {images.length} high-resolution views. Click any render to inspect in detail.
+                {images.every(isVideoUrl)
+                  ? `${images.length} cinematic video sequences. Click any video to inspect in detail.`
+                  : `${images.length} high-resolution views. Click any render to inspect in detail.`}
               </p>
             </div>
 
@@ -168,6 +170,21 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
                 <div className={styles.infoBlock}>
                   <h3 className={styles.blockTitle}>{item.productionTitle || 'Production'}</h3>
                   <p className={styles.blockText}>{item.production}</p>
+                </div>
+              )}
+
+              {/* SECTION 4 (OPTIONAL): PROJECT SCOPE */}
+              {item.projectScope && item.projectScope.length > 0 && (
+                <div className={styles.infoBlock}>
+                  <h3 className={styles.blockTitle}>Project Scope</h3>
+                  <ul className={styles.scopeList}>
+                    {item.projectScope.map((scopeItem, idx) => (
+                      <li key={idx} className={styles.scopeItem}>
+                        <span className={styles.scopeBullet} aria-hidden="true">▸</span>
+                        <span>{scopeItem}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
 
