@@ -7,8 +7,8 @@ const COMPARISONS = [
   {
     id: 'porsche',
     title: 'Porsche',
-    clay: '/pipeline/Porsche962CK_Plain_Wireframe.jpg',
-    final: '/pipeline/Porsche962CK_Side.jpg',
+    clay: '/pipeline/color.webp',
+    final: '/pipeline/wireframe.webp',
   },
   {
     id: 'cockpit',

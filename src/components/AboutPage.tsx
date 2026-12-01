@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from './Header';
-import MeetTheTeam from './MeetTheTeam';
+// import MeetTheTeam from './MeetTheTeam';
 import styles from './AboutPage.module.css';
 
 const CHECKLIST = [
@@ -17,10 +17,12 @@ const CHECKLIST = [
 
 const PROCESS_STEPS = [
   {
-    number: '01',
+    id: 'briefing',
     title: 'First contact, briefing, meetings & project analysis.',
+    color: '#ea580c',
+    glow: 'rgba(234, 88, 12, 0.22)',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
         <circle cx="9" cy="7" r="4" />
         <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
@@ -29,10 +31,12 @@ const PROCESS_STEPS = [
     ),
   },
   {
-    number: '02',
+    id: 'research',
     title: 'Research, studies, moodboard & first exchange.',
+    color: '#22d3ee',
+    glow: 'rgba(34, 211, 238, 0.22)',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
         <polyline points="14 2 14 8 20 8" />
         <line x1="16" y1="13" x2="8" y2="13" />
@@ -42,10 +46,12 @@ const PROCESS_STEPS = [
     ),
   },
   {
-    number: '03',
+    id: 'production',
     title: 'Production & reporting — layout, texturing, lighting, rendering.',
+    color: '#ef4444',
+    glow: 'rgba(239, 68, 68, 0.22)',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
         <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
         <line x1="12" y1="22.08" x2="12" y2="12" />
@@ -53,10 +59,12 @@ const PROCESS_STEPS = [
     ),
   },
   {
-    number: '04',
+    id: 'delivery',
     title: 'Deliverables, meetings, editing, project completion & handover.',
+    color: '#22c55e',
+    glow: 'rgba(34, 197, 94, 0.22)',
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <line x1="22" y1="2" x2="11" y2="13" />
         <polygon points="22 2 15 22 11 13 2 9 22 2" />
       </svg>
@@ -149,8 +157,16 @@ export default function AboutPage() {
 
           <div className={styles.processGrid}>
             {PROCESS_STEPS.map((step) => (
-              <div key={step.number} className={`${styles.processCard} glass`}>
-                <div className={styles.processNumber}>{step.number}</div>
+              <div
+                key={step.id}
+                className={`${styles.processCard} glass`}
+                style={
+                  {
+                    '--step-color': step.color,
+                    '--step-glow': step.glow,
+                  } as React.CSSProperties
+                }
+              >
                 <div className={styles.processIcon}>{step.icon}</div>
                 <p className={styles.processTitle}>{step.title}</p>
               </div>
@@ -181,9 +197,9 @@ export default function AboutPage() {
 
       <div className={styles.divider} />
 
-      {/* ===  Meet The Team  === */}
-      <MeetTheTeam />
-      <div className={styles.divider} />
+      {/* ===  Meet The Team (hidden for now)  === */}
+      {/* <MeetTheTeam />
+      <div className={styles.divider} /> */}
 
       {/* ===  Our Studio  === */}
       <section className={styles.studioSection}>
