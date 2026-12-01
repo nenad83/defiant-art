@@ -438,10 +438,10 @@ Three distinct racing seat configurations were developed for physical production
     {
       id: 'enforcerer',
       folderPath: '/portfolio/Enforcerer',
-      src: '/portfolio/Enforcerer/1.png',
+      src: '/portfolio/Enforcerer/2.png',
       workflowImages: [
-        '/portfolio/Enforcerer/1.png',
         '/portfolio/Enforcerer/2.png',
+        '/portfolio/Enforcerer/1.png',
         '/portfolio/Enforcerer/Shot0_Black.png',
         '/portfolio/Enforcerer/Shot4_Black.png',
         '/portfolio/Enforcerer/Shot8_Black.png',
@@ -476,8 +476,9 @@ Three distinct racing seat configurations were developed for physical production
     {
       id: 'plae',
       folderPath: '/portfolio/Plae',
-      src: '/portfolio/Plae/Frontal.png',
+      src: '/portfolio/Plae/rise.00292.png',
       workflowImages: [
+        '/portfolio/Plae/rise.00292.png',
         '/portfolio/Plae/Frontal.png',
         '/portfolio/Plae/FrontOn.png',
         '/portfolio/Plae/Side.png',
@@ -486,7 +487,6 @@ Three distinct racing seat configurations were developed for physical production
         '/portfolio/Plae/CloseupGrips.png',
         '/portfolio/Plae/Board_Close.png',
         '/portfolio/Plae/MonitorFocus_CloseUp_Updated.png',
-        '/portfolio/Plae/rise.00292.png',
         '/portfolio/Plae/hangles_operation.00036.png',
       ],
       title: 'Plae',
