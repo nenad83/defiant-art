@@ -91,8 +91,10 @@ export interface PortfolioItem {
   imageCount?: number;
   projectOverview: string;
   production: string;
+  projectScopeTitle?: string;
   projectScope?: string[];
   technicalSpecs: TechnicalSpecs;
+  resultTitle?: string;
   result: string;
 }
 
@@ -101,8 +103,10 @@ const rawItems: (Omit<PortfolioItem, 'src' | 'workflowImages' | 'projectOverview
   workflowImages?: string[];
   projectOverview?: string;
   production?: string;
+  projectScopeTitle?: string;
   projectScope?: string[];
   technicalSpecs?: TechnicalSpecs;
+  resultTitle?: string;
   result?: string;
   categorySlugs?: string[];
 })[] = [
@@ -214,21 +218,32 @@ The final asset was developed with game-production requirements in mind, incorpo
       ],
       title: 'BMW M4 GT3',
       shortTitle: 'BMW M4 GT3',
+      subtitle: 'Vehicle modeling for games, simulations and visualization',
+      productionTitle: 'Where the experience comes from',
       category: 'Automotive Design & Visualizations',
       categorySlug: 'automotive-design-visualizations',
-      description: '',
-      polyCount: '',
-      textureRes: '',
-      software: '',
-      projectOverview: '',
-      production: '',
+      description: 'Defiant Art builds accurate, production-ready vehicles for real-time engines and high-end visuals.',
+      polyCount: 'Game-Ready & Sim-Racing LODs',
+      textureRes: 'PBR Maps & Multi-Livery Setup',
+      software: 'Autodesk Maya, Substance 3D Painter, V-Ray, Blender, Unreal Engine',
+      projectOverview: 'Defiant Art builds accurate, production-ready vehicles for real-time engines and high-end visuals.',
+      production: 'Before founding Defiant Art, Dushko Avramovski developed around ten vehicles for RaceRoom Racing Experience while working at Sim Sector Studios in Macedonia. Because of the non-disclosure agreements that cover this work, the BMW M4 GT3 is the only one we can show publicly. That experience taught us what a racing-sim car has to achieve: look convincing up close and still run smoothly with a full grid on track.',
+      projectScopeTitle: 'What we offer',
+      projectScope: [
+        'Modeling from reference: exteriors and interiors built from your references, CAD data or manufacturer specifications.',
+        'Optimization for real-time: clean geometry and multiple levels of detail for engines such as Unreal and Unity.',
+        'PBR texturing and liveries: realistic materials for paint, carbon fiber, glass, rubber and metal, set up for multiple skins.',
+        'Preparation for the engine: correctly separated and named parts, tested under different lighting, ready for your team to implement.',
+        'Renders and animation: showcase images and turntables in V-Ray, Blender or Unreal.',
+      ],
       technicalSpecs: {
         modeling: '',
         texturing: '',
         rendering: '',
         optimization: '',
       },
-      result: '',
+      resultTitle: 'How we work',
+      result: 'Every project is a new, independent build, made from your own references and specifications. We agree the technical requirements up front, such as polygon budget, texture resolution and number of LODs, and deliver files ready for your pipeline.',
     },
     {
       id: 'ferrari_488_evo',

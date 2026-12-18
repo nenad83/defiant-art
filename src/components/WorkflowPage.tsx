@@ -176,7 +176,7 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
               {/* SECTION 4 (OPTIONAL): PROJECT SCOPE */}
               {item.projectScope && item.projectScope.length > 0 && (
                 <div className={styles.infoBlock}>
-                  <h3 className={styles.blockTitle}>Project Scope</h3>
+                  <h3 className={styles.blockTitle}>{item.projectScopeTitle || 'Project Scope'}</h3>
                   <ul className={styles.scopeList}>
                     {item.projectScope.map((scopeItem, idx) => (
                       <li key={idx} className={styles.scopeItem}>
@@ -264,7 +264,7 @@ export default function WorkflowPage({ item }: WorkflowPageProps) {
               {/* SECTION 5: RESULT */}
               {item.result && (
                 <div className={styles.infoBlock}>
-                  <h3 className={styles.blockTitle}>Result</h3>
+                  <h3 className={styles.blockTitle}>{item.resultTitle || 'Result'}</h3>
                   <p className={styles.blockText}>{item.result}</p>
                 </div>
               )}
