@@ -227,7 +227,7 @@ The final asset was developed with game-production requirements in mind, incorpo
       textureRes: 'PBR Maps & Multi-Livery Setup',
       software: 'Autodesk Maya, Substance 3D Painter, V-Ray, Blender, Unreal Engine',
       projectOverview: 'Defiant Art builds accurate, production-ready vehicles for real-time engines and high-end visuals.',
-      production: 'Before founding Defiant Art, Dushko Avramovski developed around ten vehicles for RaceRoom Racing Experience while working at Sim Sector Studios in Macedonia. Because of the non-disclosure agreements that cover this work, the BMW M4 GT3 is the only one we can show publicly. That experience taught us what a racing-sim car has to achieve: look convincing up close and still run smoothly with a full grid on track.',
+      production: 'Before founding Defiant Art, Dushko Avramovski developed around ten vehicles for RaceRoom Racing Experience. Because of the non-disclosure agreements that cover this work, the BMW M4 GT3 is the only one we can show publicly. That experience taught us what a racing-sim car has to achieve: look convincing up close and still run smoothly with a full grid on track.',
       projectScopeTitle: 'What we offer',
       projectScope: [
         'Modeling from reference: exteriors and interiors built from your references, CAD data or manufacturer specifications.',

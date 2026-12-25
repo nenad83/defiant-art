@@ -5,7 +5,7 @@
 }
 
 .container {
-  max-width: 1200px;
+  max-width: 1680px;
   margin: 0 auto;
 }
 
@@ -115,11 +115,11 @@
   margin-bottom: 3.5rem;
 }
 
-/* Grid Layout: 4 per row, 2 rows */
+/* Grid Layout: 4 per row on desktop */
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 /* ─── Folder Card ─── */
@@ -191,9 +191,9 @@
 /* Label at bottom-left of the card */
 .flapLabel {
   position: absolute;
-  bottom: 1rem;
-  left: 1.25rem;
-  font-size: 0.8rem;
+  bottom: 1.15rem;
+  left: 1.35rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--color-text-muted);
   letter-spacing: 0.1em;
